@@ -28,7 +28,8 @@ class RunLocalCodeceptionTestsWithCoverage extends \CPWFreeVendor\WPDesk\Compose
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     *
+     * @return int 0 if everything went fine, or an error code
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
@@ -41,5 +42,6 @@ class RunLocalCodeceptionTestsWithCoverage extends \CPWFreeVendor\WPDesk\Compose
         $this->execAndOutput($cleanOutput, $output);
         $runLocalTests = $codecept . ' run -f --steps --html --coverage --coverage-xml --coverage-html --verbose acceptance ' . $singleTest;
         $this->execAndOutput($runLocalTests, $output);
+        return 0;
     }
 }

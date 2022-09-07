@@ -14,11 +14,19 @@ class Shop
     /**
      * @var string
      */
+    private $default_shop_name = 'WP Desk';
+    /**
+     * @var string
+     */
     private $default_logo = 'logo.png';
     /**
      * @var array<string, string>
      */
-    private $shops_usage_tracking_pages = ['wpdesk.pl' => 'https://www.wpdesk.pl/dane-uzytkowania/', 'wpdesk.net' => 'https://www.wpdesk.net/usage-tracking/', 'flexibleshipping.com' => 'https://www.flexibleshipping.com/usage-tracking/', 'shopmagic.app' => 'https://www.shopmagic.app/usage-tracking/', 'flexibleinvoices.com' => 'https://www.flexibleinvoices.com/usage-tracking/'];
+    private $shops_usage_tracking_pages = ['wpdesk.pl' => 'https://www.wpdesk.pl/dane-uzytkowania/', 'wpdesk.net' => 'https://www.wpdesk.net/usage-tracking/', 'octolize.com' => 'https://octolize.com/usage-tracking/', 'shopmagic.app' => 'https://www.shopmagic.app/usage-tracking/', 'flexibleinvoices.com' => 'https://www.flexibleinvoices.com/usage-tracking/'];
+    /**
+     * @var array<string, string>
+     */
+    private $shops_usage_tracking_names = ['octolize.com' => 'Octolize'];
     /**
      * @var string
      */
@@ -37,6 +45,13 @@ class Shop
     {
         $usage_tracking_page = isset($this->shops_usage_tracking_pages[$this->shop]) ? $this->shops_usage_tracking_pages[$this->shop] : $this->shops_usage_tracking_pages[$this->default_shop];
         return \apply_filters('wpdesk/tracker/usage_tracking_page', $usage_tracking_page, $this->shop);
+    }
+    /**
+     * @return string
+     */
+    public function get_shop_name()
+    {
+        return \apply_filters('wpdesk/tracker/shop_name', $this->shops_usage_tracking_names[$this->shop] ?? $this->default_shop_name, $this->shop);
     }
     /**
      * @return string

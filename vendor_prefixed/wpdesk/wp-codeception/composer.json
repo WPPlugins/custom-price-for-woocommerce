@@ -20,6 +20,9 @@
         "sort-packages": true,
         "platform": {
             "php": "7.0.8"
+        },
+        "allow-plugins": {
+            "kylekatarnls\/update-helper": true
         }
     },
     "require": {
@@ -43,6 +46,9 @@
         "vlucas\/phpdotenv": "^4.2.0",
         "wp-cli\/admin-command": "^2.0",
         "wp-cli\/wp-cli-bundle": "^2.4"
+    },
+    "require-dev": {
+        "10up\/wp_mock": "*"
     },
     "autoload": {
         "psr-4": {

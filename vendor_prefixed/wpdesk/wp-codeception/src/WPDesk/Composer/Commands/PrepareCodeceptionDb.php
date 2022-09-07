@@ -28,7 +28,8 @@ class PrepareCodeceptionDb extends \CPWFreeVendor\WPDesk\Composer\Codeception\Co
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     *
+     * @return int 0 if everything went fine, or an error code
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
@@ -36,8 +37,8 @@ class PrepareCodeceptionDb extends \CPWFreeVendor\WPDesk\Composer\Codeception\Co
         $this->installPlugin($configuration->getPluginDir(), $output, $configuration);
         $this->prepareCommonWpWcConfiguration($configuration, $output);
         $this->prepareWpConfig($output, $configuration);
-        $this->executeWpCliAndOutput('plugin activate ' . $configuration->getPluginSlug(), $output, $configuration->getApacheDocumentRoot());
         $this->activatePlugins($output, $configuration);
         $this->executeWpCliAndOutput('db export ' . \getcwd() . '/tests/codeception/tests/_data/db.sql', $output, $configuration->getApacheDocumentRoot());
+        return 0;
     }
 }

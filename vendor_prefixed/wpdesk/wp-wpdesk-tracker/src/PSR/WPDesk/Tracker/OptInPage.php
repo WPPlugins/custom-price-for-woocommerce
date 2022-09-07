@@ -49,7 +49,7 @@ class OptInPage implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
         $logo_url = \plugin_dir_url(__FILE__) . '../../../assets/images/' . $logo;
         $renderer = new \CPWFreeVendor\WPDesk\View\Renderer\SimplePhpRenderer(new \CPWFreeVendor\WPDesk\View\Resolver\DirResolver(__DIR__ . '/views'));
         // WPCS: XSS ok.
-        echo $renderer->output_render('tracker-connect', ['logo_url' => \apply_filters('wpdesk/tracker/logo_url', $logo_url, $this->plugin_slug), 'username' => $username, 'allow_url' => $allow_url, 'skip_url' => $skip_url, 'terms_url' => $terms_url]);
+        echo $renderer->output_render('tracker-connect', ['logo_url' => \apply_filters('wpdesk/tracker/logo_url', $logo_url, $this->plugin_slug), 'shop_name' => $shop->get_shop_name(), 'username' => $username, 'allow_url' => $allow_url, 'skip_url' => $skip_url, 'terms_url' => $terms_url]);
     }
     /**
      *

@@ -4,9 +4,9 @@ Contributors: wpdesk,piotrpo,marcinkolanko
 Donate link: https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/
 Tags: custom price, woocommerce price, name your price, price on request, call for price
 Requires at least: 5.0
-Tested up to: 5.9
-Stable tag: 1.0.1
-Requires PHP: 7.0
+Tested up to: 6.0
+Stable tag: 1.0.2
+Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,8 +163,12 @@ Read some articles and see how to use the plugin in your WooCommerce.
 
 == Changelog ==
 
+= 1.0.2 - 2022-09-06 =
+* Added dashboard metabox
+* Added docs link
+
 = 1.0.1 - 2022-04-21 =
-* Update readme.
+* Update readme
 
 = 1.0.0 - 2022-04-04 =
 * First Release!

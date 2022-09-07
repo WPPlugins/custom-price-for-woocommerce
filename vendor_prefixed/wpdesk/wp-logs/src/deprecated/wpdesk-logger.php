@@ -56,7 +56,7 @@ if (!\class_exists('CPWFreeVendor\\WPDesk_Logger')) {
         }
         public function wpdesk_logger_level_options(array $options)
         {
-            return ['disabled' => \__('Disabled', 'wpdesk-helper'), 'emergency' => \__('Emergency', 'wpdesk-helper'), 'alert' => \__('Alert', 'wpdesk-helper'), 'critical' => \__('Critical', 'wpdesk-helper'), 'error' => \__('Error', 'wpdesk-helper'), 'warning' => \__('Warning', 'wpdesk-helper'), 'notice' => \__('Notice', 'wpdesk-helper'), 'info' => \__('Info', 'wpdesk-helper'), 'debug' => \__('Debug', 'wpdesk-helper')];
+            return ['disabled' => \__('Disabled', 'custom-price-for-woocommerce'), 'emergency' => \__('Emergency', 'custom-price-for-woocommerce'), 'alert' => \__('Alert', 'custom-price-for-woocommerce'), 'critical' => \__('Critical', 'custom-price-for-woocommerce'), 'error' => \__('Error', 'custom-price-for-woocommerce'), 'warning' => \__('Warning', 'custom-price-for-woocommerce'), 'notice' => \__('Notice', 'custom-price-for-woocommerce'), 'info' => \__('Info', 'custom-price-for-woocommerce'), 'debug' => \__('Debug', 'custom-price-for-woocommerce')];
         }
         /**
          * @param string $level

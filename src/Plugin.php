@@ -8,6 +8,7 @@
 
 namespace WPDesk\WPDeskCPWFree;
 
+use CPWFreeVendor\WPDesk\Dashboard\DashboardWidget;
 use CPWFreeVendor\WPDesk\Library\CustomPrice\Admin\Install;
 use CPWFreeVendor\WPDesk\Library\CustomPrice\Integration;
 use CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Activateable;
@@ -44,6 +45,8 @@ class Plugin extends AbstractPlugin implements HookableCollection, Activateable 
 		parent::hooks();
 		$this->add_hookable( new Integration() );
 		$this->hooks_on_hookable_objects();
+
+		( new DashboardWidget() )->hooks();
 	}
 
 	public function activate() {

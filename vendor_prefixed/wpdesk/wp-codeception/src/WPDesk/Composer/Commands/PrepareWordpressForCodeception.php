@@ -28,12 +28,14 @@ class PrepareWordpressForCodeception extends \CPWFreeVendor\WPDesk\Composer\Code
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     *
+     * @return int 0 if everything went fine, or an error code
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
         $configuration = $this->getWpDeskConfiguration();
         $this->installWP($output, $configuration);
+        return 0;
     }
     /**
      * @param OutputInterface $output

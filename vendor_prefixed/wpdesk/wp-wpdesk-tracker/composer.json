@@ -1,5 +1,6 @@
 {
     "name": "wpdesk\/wp-wpdesk-tracker",
+    "license": "MIT",
     "authors": [
         {
             "name": "Krzysiek",
@@ -43,7 +44,12 @@
         "text-domain": "wpdesk-tracker",
         "translations-folder": "lang",
         "po-files": {
-            "pl_PL": "wpdesk-tracker-pl_PL.po"
+            "pl_PL": "pl_PL.po",
+            "es_ES": "es_ES.po",
+            "en_AU": "en_AU.po",
+            "en_CA": "en_CA.po",
+            "en_GB": "en_GB.po",
+            "de_DE": "de_DE.po"
         }
     },
     "scripts": {

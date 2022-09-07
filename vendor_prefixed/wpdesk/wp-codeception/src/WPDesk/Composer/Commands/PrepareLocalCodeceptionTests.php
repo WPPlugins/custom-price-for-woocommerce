@@ -29,11 +29,13 @@ class PrepareLocalCodeceptionTests extends \CPWFreeVendor\WPDesk\Composer\Codece
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     *
+     * @return int 0 if everything went fine, or an error code
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
         $this->prepareLocalCodeceptionTests($input, $output, \false);
+        return 0;
     }
     /**
      * @param array $theme_files

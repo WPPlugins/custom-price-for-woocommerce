@@ -3,16 +3,16 @@
  * Plugin Name: Custom Price for WooCommerce
  * Plugin URI: https://wpde.sk/custom-price-pl
  * Description: Define own custom product price for WooCommerce.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: WP Desk
  * Author URI: https://www.wpdesk.net/
  * Text Domain: custom-price-for-woocommerce
  * Domain Path: /lang/
- * Requires at least: 5.2
- * Tested up to: 5.9
- * WC requires at least: 5.5
- * WC tested up to: 6.3
- * Requires PHP: 7.0
+ * Requires at least: 5.7
+ * Tested up to: 6.0
+ * WC requires at least: 6.5
+ * WC tested up to: 6.9
+ * Requires PHP: 7.3
  * Copyright 2020 WP Desk Ltd.
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -35,8 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* THESE TWO VARIABLES CAN BE CHANGED AUTOMATICALLY */
-$plugin_version           = '1.0.1';
-$plugin_release_timestamp = '2022-03-11 10:32';
+$plugin_version           = '1.0.2';
+$plugin_release_timestamp = '2022-09-06 08:59';
 
 $plugin_name        = 'Custom Price for WooCommerce';
 $plugin_class_name  = '\WPDesk\WPDeskCPWFree\Plugin';
@@ -55,7 +55,7 @@ $dummy_docs       = __( 'Docs', 'custom-price-for-woocommerce' );
 $dummy_support    = __( 'Support', 'custom-price-for-woocommerce' );
 
 $requirements = [
-	'php'     => '7.0',
+	'php'     => '7.3',
 	'wp'      => '5.0',
 	'plugins' => [
 		[
@@ -65,4 +65,4 @@ $requirements = [
 	],
 ];
 
-require __DIR__ . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/plugin-init-php52-free.php';
+require __DIR__ . '/vendor_prefixed/wpdesk/wp-plugin-flow-common/src/plugin-init-php52-free.php';

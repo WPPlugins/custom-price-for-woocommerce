@@ -44,6 +44,6 @@ if (\PHP_VERSION_ID > 50300) {
     unset($plugin_init_factory);
 } else {
     /** @noinspection PhpDeprecationInspection */
-    $php52_function = \create_function('', 'echo sprintf( __("<p><strong style=\'color: red;\'>PHP version is older than 5.3 so no WP Desk plugins will work. Please contact your host and ask them to upgrade. </strong></p>", \'wp-plugin-flow\') );');
+    $php52_function = \create_function('', 'echo sprintf( __("<p><strong style=\'color: red;\'>PHP version is older than 5.3 so no WP Desk plugins will work. Please contact your host and ask them to upgrade. </strong></p>", \'wp-plugin-flow-common\') );');
     \add_action('admin_notices', $php52_function);
 }

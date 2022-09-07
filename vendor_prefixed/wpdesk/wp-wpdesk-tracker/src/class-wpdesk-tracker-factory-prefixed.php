@@ -31,8 +31,8 @@ if (!\class_exists('CPWFreeVendor\\WPDesk_Tracker_Factory_Prefixed')) {
          */
         private function build_tracker($basename)
         {
-            $sender = new \CPWFreeVendor\WPDesk_Tracker_Sender_Wordpress_To_WPDesk();
-            $sender = new \CPWFreeVendor\WPDesk_Tracker_Sender_Logged($sender);
+            $sender = \apply_filters('wpdesk/tracker/sender/' . $basename, new \CPWFreeVendor\WPDesk_Tracker_Sender_Wordpress_To_WPDesk());
+            $sender = new \CPWFreeVendor\WPDesk_Tracker_Sender_Logged($sender instanceof \WPDesk_Tracker_Sender ? $sender : new \CPWFreeVendor\WPDesk_Tracker_Sender_Wordpress_To_WPDesk());
             $tracker = new \CPWFreeVendor\WPDesk_Tracker($basename, $sender);
             $tracker->add_data_provider(new \CPWFreeVendor\WPDesk_Tracker_Data_Provider_Gateways());
             $tracker->add_data_provider(new \CPWFreeVendor\WPDesk_Tracker_Data_Provider_Identification());

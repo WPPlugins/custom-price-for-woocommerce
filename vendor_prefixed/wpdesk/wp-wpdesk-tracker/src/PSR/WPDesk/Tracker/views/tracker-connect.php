@@ -8,6 +8,7 @@ namespace CPWFreeVendor;
  * @var $allow_url string
  * @var $skip_url  string
  * @var $terms_url string
+ * @var $shop_name string
  */
 if (!\defined('ABSPATH')) {
     exit;
@@ -66,7 +67,7 @@ echo \esc_url($skip_url);
 \esc_html_e('Plugin Usage', 'custom-price-for-woocommerce');
 ?></span>
 		    			<p><?php 
-\esc_html_e('Current settings and usage information of WP Desk plugins', 'custom-price-for-woocommerce');
+\printf(\esc_html__('Current settings and usage information of %1$s plugins', 'custom-price-for-woocommerce'), $shop_name);
 ?></p>
 		    		</div>
 		    	</li>

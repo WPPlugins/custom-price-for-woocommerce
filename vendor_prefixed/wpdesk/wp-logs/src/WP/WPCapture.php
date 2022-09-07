@@ -20,7 +20,7 @@ class WPCapture
     {
         new \CPWFreeVendor\WPDesk\Notice\Notice(\sprintf(
             // Translators: directory.
-            \__('Can not enable WP Desk Debug log! Cannot create directory %s or this directory is not writeable!', 'wpdesk-helper'),
+            \__('Can not enable WP Desk Debug log! Cannot create directory %s or this directory is not writeable!', 'custom-price-for-woocommerce'),
             $dir
         ), \CPWFreeVendor\WPDesk\Notice\Notice::NOTICE_TYPE_ERROR);
     }
@@ -33,7 +33,7 @@ class WPCapture
     {
         new \CPWFreeVendor\WPDesk\Notice\Notice(\sprintf(
             // Translators: directory.
-            \__('Can not enable WP Desk Debug log! Cannot create file %s!', 'wpdesk-helper'),
+            \__('Can not enable WP Desk Debug log! Cannot create file %s!', 'custom-price-for-woocommerce'),
             $file
         ), \CPWFreeVendor\WPDesk\Notice\Notice::NOTICE_TYPE_ERROR);
     }
