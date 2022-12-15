@@ -47,10 +47,10 @@ class PluginActionLinks implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Ho
         $plugin_links = array();
         if (!$tracker_consent->is_active()) {
             $opt_in_link = \admin_url('admin.php?page=wpdesk_tracker_' . $this->plugin_slug . '&shop_url=' . $this->shop_url);
-            $plugin_links[] = '<a href="' . \esc_url($opt_in_link) . '">' . \esc_html__('Opt-in', 'custom-price-for-woocommerce') . '</a>';
+            $plugin_links[] = '<a href="' . \esc_url($opt_in_link) . '">' . \esc_html__('Opt-in', 'custom-price-for-woocommerce-free') . '</a>';
         } else {
             $opt_in_link = \admin_url('plugins.php?wpdesk_tracker_opt_out_' . $this->plugin_slug . '=1&security=' . \wp_create_nonce($this->plugin_slug));
-            $plugin_links[] = '<a href="' . \esc_url($opt_in_link) . '">' . \esc_html__('Opt-out', 'custom-price-for-woocommerce') . '</a>';
+            $plugin_links[] = '<a href="' . \esc_url($opt_in_link) . '">' . \esc_html__('Opt-out', 'custom-price-for-woocommerce-free') . '</a>';
         }
         return \array_merge($plugin_links, $links);
     }

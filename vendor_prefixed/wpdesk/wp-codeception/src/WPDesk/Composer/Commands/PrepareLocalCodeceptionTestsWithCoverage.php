@@ -29,7 +29,7 @@ class PrepareLocalCodeceptionTestsWithCoverage extends \CPWFreeVendor\WPDesk\Com
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     * @return int
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
@@ -37,5 +37,6 @@ class PrepareLocalCodeceptionTestsWithCoverage extends \CPWFreeVendor\WPDesk\Com
         $configuration = $this->getWpDeskConfiguration();
         $plugin_file = $configuration->getApacheDocumentRoot() . '/wp-content/plugins/' . $configuration->getPluginFile();
         \file_put_contents($plugin_file, "\ndefine('C3_CODECOVERAGE_ERROR_LOG_FILE', '/tmp/c3_error.log'); include __DIR__ . '/c3.php';", \FILE_APPEND);
+        return 0;
     }
 }

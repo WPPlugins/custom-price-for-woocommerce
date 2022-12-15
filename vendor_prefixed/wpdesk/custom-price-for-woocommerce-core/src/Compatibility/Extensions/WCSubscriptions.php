@@ -45,7 +45,7 @@ class WCSubscriptions implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
      */
     public function allow_switching_options(array $data) : array
     {
-        return \array_merge($data, [['id' => 'cpw_price', 'label' => \__('Change Custom Price subscription amount', 'custom-price-for-woocommerce')]]);
+        return \array_merge($data, [['id' => 'cpw_price', 'label' => \__('Change Custom Price subscription amount', 'custom-price-for-woocommerce-free')]]);
     }
     /**
      * Ensures that NYP products are allowed to be switched
@@ -156,10 +156,10 @@ class WCSubscriptions implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
                 $new_subscription_period = \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_posted_period($cpw_id, $prefix);
                 // If variable billing period check both price and billing period.
                 if (\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::is_billing_period_variable($cpw_id) && $new_subscription_price === $initial_subscription_price && $new_subscription_period === $initial_subscription_period) {
-                    throw new \Exception(\__('Please modify the price or billing period so that it is not the same as your existing subscription.', 'custom-price-for-woocommerce'));
+                    throw new \Exception(\__('Please modify the price or billing period so that it is not the same as your existing subscription.', 'custom-price-for-woocommerce-free'));
                     // Check price only.
                 } elseif ($new_subscription_price === $initial_subscription_price) {
-                    throw new \Exception(\__('Please modify the price so that it is not the same as your existing subscription.', 'custom-price-for-woocommerce'));
+                    throw new \Exception(\__('Please modify the price so that it is not the same as your existing subscription.', 'custom-price-for-woocommerce-free'));
                     // If the price/period is different then this is NOT and identical product. Do not remove!
                 } else {
                     $is_identical = \false;
@@ -188,12 +188,12 @@ class WCSubscriptions implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
             // If NYP-only switching, ensure product/variation IDs are the same.
             if (self::supports_cpw_switching()) {
                 if ($variation_id && !self::supports_variable_switching() && $variation_id !== $sub_order_item->get_variation_id()) {
-                    $error_message = \__('You are only allowed to change this subscription\'s price.', 'custom-price-for-woocommerce');
+                    $error_message = \__('You are only allowed to change this subscription\'s price.', 'custom-price-for-woocommerce-free');
                 }
             } else {
                 $cpw_id = $variation_id ? $variation_id : $product_id;
                 if (\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::is_cpw($cpw_id)) {
-                    $error_message = \__('You do not have permission to modify the price of this subscription.', 'custom-price-for-woocommerce');
+                    $error_message = \__('You do not have permission to modify the price of this subscription.', 'custom-price-for-woocommerce-free');
                 }
             }
         }

@@ -28,7 +28,7 @@ class PrepareParallelCodeceptionTests extends \CPWFreeVendor\WPDesk\Composer\Cod
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     * @return int
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
     {
@@ -53,5 +53,6 @@ class PrepareParallelCodeceptionTests extends \CPWFreeVendor\WPDesk\Composer\Cod
                 }
             }
         }
+        return 0;
     }
 }

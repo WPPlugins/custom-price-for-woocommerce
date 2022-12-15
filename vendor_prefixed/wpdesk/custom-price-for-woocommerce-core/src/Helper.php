@@ -341,7 +341,7 @@ class Helper
         $minimum = self::get_minimum_price($product);
         if (\false !== $minimum && !self::is_minimum_hidden($product)) {
             // Default minimum text.
-            $default_text = \_x('Minimum price: %price%', 'Custom price default minimum text', 'custom-price-for-woocommerce');
+            $default_text = \_x('Minimum price: %price%', 'Custom price default minimum text', 'custom-price-for-woocommerce-free');
             // Get the minimum text option.
             $minimum_text = \stripslashes(\get_option('woocommerce_cpw_minimum_text', $default_text));
             if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Integration::is_super()) {
@@ -369,7 +369,7 @@ class Helper
         $maximum = self::get_maximum_price($product);
         if (\false !== $maximum && !self::is_maximum_hidden($product)) {
             // Default maximum text.
-            $default_text = \_x('Maximum price: %price%', 'Custom price default maximum text', 'custom-price-for-woocommerce');
+            $default_text = \_x('Maximum price: %price%', 'Custom price default maximum text', 'custom-price-for-woocommerce-free');
             // Get the maximum text option.
             $maximum_text = \stripslashes(\get_option('woocommerce_cpw_maximum_text', $default_text));
             if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Integration::is_super()) {
@@ -397,7 +397,7 @@ class Helper
         $suggested = self::get_suggested_price($product);
         if (\false !== $suggested) {
             // Default suggested text.
-            $default_text = \_x('Suggested price: %price%', 'Custom price default suggested text', 'custom-price-for-woocommerce');
+            $default_text = \_x('Suggested price: %price%', 'Custom price default suggested text', 'custom-price-for-woocommerce-free');
             // Get the suggested text option.
             $suggested_text = \stripslashes(\get_option('woocommerce_cpw_suggested_text', $default_text));
             if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Integration::is_super()) {
@@ -430,11 +430,11 @@ class Helper
             $currency_symbol = \WC_Subscriptions_Product::get_price_string($product, $include);
         }
         $field_value = $product->get_meta('_price_label', \true);
-        $option_value = \get_option('woocommerce_cpw_label_text', \esc_html__('Custom price', 'custom-price-for-woocommerce'));
+        $option_value = \get_option('woocommerce_cpw_label_text', \esc_html__('Custom price', 'custom-price-for-woocommerce-free'));
         // Translators: %1$s is the currency symbol and %2$s is the currency symbol.
         $text = \sprintf(
             // Translators: %1$s is the label text and %2$s is the currency symbol.
-            \_x('%1$s <span class="woocommerce-Price-currencySymbol">( %2$s )</span>', 'Custom price input label', 'custom-price-for-woocommerce'),
+            \_x('%1$s <span class="woocommerce-Price-currencySymbol">( %2$s )</span>', 'Custom price input label', 'custom-price-for-woocommerce-free'),
             \esc_html(!empty($field_value) ? $field_value : $option_value),
             $currency_symbol
         );
@@ -735,7 +735,7 @@ class Helper
         $subscription_terms = self::get_subscription_terms_html($product);
         if ($minimum_price_html && $subscription_terms) {
             // Translators: %1$s is minimum price html. %2$s subscription terms.
-            $terms = \sprintf(\__('%1$s %2$s', 'custom-price-for-woocommerce'), $minimum_price_html, $subscription_terms);
+            $terms = \sprintf(\__('%1$s %2$s', 'custom-price-for-woocommerce-free'), $minimum_price_html, $subscription_terms);
         } elseif ($minimum_price_html) {
             $terms = $minimum_price_html;
         } else {
@@ -770,17 +770,17 @@ class Helper
                 $period = wcs_get_subscription_period_strings($billing_interval, $period);
                 if ($minimum && !self::is_minimum_hidden($product)) {
                     // Translators: %1$s is null string because minimum price is displayed elsewhere. %2$s is minimum billing period.
-                    $price_string = \sprintf(\__('%1$s every %2$s', 'custom-price-for-woocommerce'), '', $period);
+                    $price_string = \sprintf(\__('%1$s every %2$s', 'custom-price-for-woocommerce-free'), '', $period);
                 } else {
                     // Translators: %s is minimum billing period.
-                    $price_string = \sprintf(\__('Due every %s', 'custom-price-for-woocommerce'), $period);
+                    $price_string = \sprintf(\__('Due every %s', 'custom-price-for-woocommerce-free'), $period);
                 }
                 $includes['subscription_period'] = \false;
             } else {
                 if ($minimum && !self::is_minimum_hidden($product)) {
                     $price_string = '';
                 } else {
-                    $price_string = \__('Due', 'custom-price-for-woocommerce');
+                    $price_string = \__('Due', 'custom-price-for-woocommerce-free');
                 }
             }
             $includes['price'] = $price_string;
@@ -872,7 +872,7 @@ class Helper
      */
     public static function get_error_message_template($id = null, $context = '')
     {
-        $errors = \apply_filters('wc_cpw_error_message_templates', ['invalid-product' => \__('This is not a valid product.', 'custom-price-for-woocommerce'), 'invalid' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter a valid, positive number.', 'custom-price-for-woocommerce'), 'minimum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce'), 'hide_minimum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter a higher amount.', 'custom-price-for-woocommerce'), 'minimum_js' => \__('Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce'), 'hide_minimum_js' => \__('Please enter a higher amount.', 'custom-price-for-woocommerce'), 'maximum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce'), 'maximum_js' => \__('Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce'), 'empty' => \__('Please enter an amount.', 'custom-price-for-woocommerce'), 'minimum-cart' => \__('&quot;%%TITLE%%&quot; cannot be purchased. Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce'), 'maximum-cart' => \__('&quot;%%TITLE%%&quot; cannot be purchased. Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce')]);
+        $errors = \apply_filters('wc_cpw_error_message_templates', ['invalid-product' => \__('This is not a valid product.', 'custom-price-for-woocommerce-free'), 'invalid' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter a valid, positive number.', 'custom-price-for-woocommerce-free'), 'minimum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce-free'), 'hide_minimum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter a higher amount.', 'custom-price-for-woocommerce-free'), 'minimum_js' => \__('Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce-free'), 'hide_minimum_js' => \__('Please enter a higher amount.', 'custom-price-for-woocommerce-free'), 'maximum' => \__('&quot;%%TITLE%%&quot; could not be added to the cart. Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce-free'), 'maximum_js' => \__('Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce-free'), 'empty' => \__('Please enter an amount.', 'custom-price-for-woocommerce-free'), 'minimum-cart' => \__('&quot;%%TITLE%%&quot; cannot be purchased. Please enter at least %%MINIMUM%%.', 'custom-price-for-woocommerce-free'), 'maximum-cart' => \__('&quot;%%TITLE%%&quot; cannot be purchased. Please enter less than or equal to %%MAXIMUM%%.', 'custom-price-for-woocommerce-free')]);
         if (isset($errors[$id . '-' . $context])) {
             $template = $errors[$id . '-' . $context];
         } elseif (isset($errors[$id])) {

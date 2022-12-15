@@ -93,7 +93,7 @@ class CreateCodeceptionTests extends \CPWFreeVendor\WPDesk\Composer\Codeception\
      *
      * @param InputInterface $input
      * @param OutputInterface $output
-     * @return void
+     * @return int
      * @throws FilesystemException
      */
     protected function execute(\CPWFreeVendor\Symfony\Component\Console\Input\InputInterface $input, \CPWFreeVendor\Symfony\Component\Console\Output\OutputInterface $output)
@@ -112,5 +112,6 @@ class CreateCodeceptionTests extends \CPWFreeVendor\WPDesk\Composer\Codeception\
         $this->execAndOutput('./vendor/bin/codecept generate:activation acceptance ActivationCest', $output);
         $this->execAndOutput('./vendor/bin/codecept generate:woocommerce acceptance WooCommerceCest', $output);
         $this->injectTraitsIntoTesterClass($testsDir);
+        return 0;
     }
 }

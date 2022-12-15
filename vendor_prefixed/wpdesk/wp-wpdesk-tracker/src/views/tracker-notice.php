@@ -16,15 +16,15 @@ $notice_content = \apply_filters('wpdesk_tracker_notice_content', \false, $usern
 if (empty($notice_content)) {
     ?>
             <?php 
-    \printf(\esc_html__('Hey %s,', 'custom-price-for-woocommerce'), $username);
+    \printf(\esc_html__('Hey %s,', 'custom-price-for-woocommerce-free'), $username);
     ?><br/>
             <?php 
-    \esc_html_e('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'custom-price-for-woocommerce');
+    \esc_html_e('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'custom-price-for-woocommerce-free');
     ?>
             <a href="<?php 
     echo \esc_url($terms_url);
     ?>" target="_blank"><?php 
-    \esc_html_e('Find out more &raquo;', 'custom-price-for-woocommerce');
+    \esc_html_e('Find out more &raquo;', 'custom-price-for-woocommerce-free');
     ?></a>
         <?php 
 } else {
@@ -38,7 +38,7 @@ if (empty($notice_content)) {
     </p>
     <p>
         <button id="wpdesk_tracker_allow_button_notice" class="button button-primary"><?php 
-\esc_html_e('Allow', 'custom-price-for-woocommerce');
+\esc_html_e('Allow', 'custom-price-for-woocommerce-free');
 ?></button>
     </p>
 </div>

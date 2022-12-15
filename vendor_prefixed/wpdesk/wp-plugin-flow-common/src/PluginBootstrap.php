@@ -11,7 +11,7 @@ use CPWFreeVendor\WPDesk\Plugin\Flow\Initialization\InitializationFactory;
  */
 final class PluginBootstrap
 {
-    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce';
+    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce-free';
     const PRIORITY_BEFORE_FLOW_2_5 = -50;
     /** @var string */
     private $plugin_version;
@@ -85,6 +85,12 @@ final class PluginBootstrap
                 $requirements_checker->render_notices();
             }
         }, self::PRIORITY_BEFORE_FLOW_2_5);
+        \add_action('before_woocommerce_init', static function () use($plugin_info) {
+            $features_util_class = '\\' . 'Automattic' . '\\' . 'WooCommerce' . '\\' . 'Utilities' . '\\' . 'FeaturesUtil';
+            if (\class_exists($features_util_class)) {
+                $features_util_class::declare_compatibility('custom_order_tables', $plugin_info->get_plugin_file_name(), \true);
+            }
+        });
     }
     /**
      * Initialize activated_plugin action.

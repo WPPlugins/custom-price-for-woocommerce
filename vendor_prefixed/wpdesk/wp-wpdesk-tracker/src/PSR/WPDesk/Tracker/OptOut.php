@@ -38,7 +38,7 @@ class OptOut implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
                 $persistence = new \CPWFreeVendor\WPDesk_Tracker_Persistence_Consent();
                 $persistence->set_active(\false);
                 \delete_option('wpdesk_tracker_notice');
-                new \CPWFreeVendor\WPDesk\Notice\Notice(\sprintf(\esc_html__('You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin\'s quick links.', 'custom-price-for-woocommerce'), \esc_html($this->plugin_name)));
+                new \CPWFreeVendor\WPDesk\Notice\Notice(\sprintf(\esc_html__('You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin\'s quick links.', 'custom-price-for-woocommerce-free'), \esc_html($this->plugin_name)));
             }
         }
     }

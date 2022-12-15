@@ -4,7 +4,7 @@ namespace CPWFreeVendor\WPDesk\Dashboard;
 
 final class DashboardWidget
 {
-    const ID = 'custom-price-for-woocommerce';
+    const ID = 'custom-price-for-woocommerce-free';
     const MUTEX_HOOK = 'wpdesk/ltvdashboard/initialized';
     public function hooks()
     {
@@ -15,7 +15,7 @@ final class DashboardWidget
     }
     public function add_widget()
     {
-        \wp_add_dashboard_widget(self::ID, \__('Grow your business with WP Desk', 'custom-price-for-woocommerce'), [$this, 'widget_output'], null, null, 'normal', 'high');
+        \wp_add_dashboard_widget(self::ID, \__('Grow your business with WP Desk', 'custom-price-for-woocommerce-free'), [$this, 'widget_output'], null, null, 'normal', 'high');
     }
     private function get_all_plugins_dirs() : array
     {
@@ -98,9 +98,9 @@ final class DashboardWidget
                 echo '<p><strong>' . \esc_html($plugin['name']) . '</strong></p>';
                 echo '<div class="ltv-row-description">' . \wp_kses_post($plugin['description']) . '</div>';
                 echo '<div class="ltv-buttons">';
-                echo '<a class="button button-primary button-large" href="' . \esc_url($plugin_url) . '" target="_blank">' . \esc_html__('More info', 'custom-price-for-woocommerce') . '</a>';
+                echo '<a class="button button-primary button-large" href="' . \esc_url($plugin_url) . '" target="_blank">' . \esc_html__('More info', 'custom-price-for-woocommerce-free') . '</a>';
                 echo '&nbsp;';
-                echo '<a class="button button-large" href="' . \esc_url($add_to_cart_url) . '" target="_blank">' . \esc_html__('Buy now', 'custom-price-for-woocommerce') . '</a>';
+                echo '<a class="button button-large" href="' . \esc_url($add_to_cart_url) . '" target="_blank">' . \esc_html__('Buy now', 'custom-price-for-woocommerce-free') . '</a>';
                 echo '</div>';
                 echo '</li>';
             }
