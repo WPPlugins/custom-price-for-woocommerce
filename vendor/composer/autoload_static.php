@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite703af86cdca71ab5dd84311055d1500
+class ComposerStaticInit2808d2a91e3d9f14ed727cc8e3401db5
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
@@ -276,6 +276,7 @@ class ComposerStaticInite703af86cdca71ab5dd84311055d1500
         'CPWFreeVendor\\WPDesk_Tracker_Sender_Wordpress_To_WPDesk' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/sender/class-wpdesk-tracker-sender-wordpress-to-wpdesk.php',
         'CPWFreeVendor\\WPDesk_Translable' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-builder/src/Plugin/WithoutNamespace/Translable.php',
         'CPWFreeVendor\\WPDesk_Translatable' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-builder/src/Plugin/WithoutNamespace/Translatable.php',
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Psr\\Container\\ContainerExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerExceptionInterface.php',
         'Psr\\Container\\ContainerInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerInterface.php',
         'Psr\\Container\\NotFoundExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/NotFoundExceptionInterface.php',
@@ -301,9 +302,9 @@ class ComposerStaticInite703af86cdca71ab5dd84311055d1500
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInite703af86cdca71ab5dd84311055d1500::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInite703af86cdca71ab5dd84311055d1500::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInite703af86cdca71ab5dd84311055d1500::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit2808d2a91e3d9f14ed727cc8e3401db5::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit2808d2a91e3d9f14ed727cc8e3401db5::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit2808d2a91e3d9f14ed727cc8e3401db5::$classMap;
 
         }, null, ClassLoader::class);
     }
