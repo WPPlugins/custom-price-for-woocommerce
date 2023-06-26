@@ -3,15 +3,15 @@
  * Plugin Name: Custom Price for WooCommerce
  * Plugin URI: https://wpde.sk/custom-price-pl
  * Description: Define own custom product price for WooCommerce.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: WP Desk
  * Author URI: https://www.wpdesk.net/
  * Text Domain: custom-price-for-woocommerce
  * Domain Path: /lang/
  * Requires at least: 5.7
- * Tested up to: 6.1
- * WC requires at least: 7.1
- * WC tested up to: 7.5
+ * Tested up to: 6.2
+ * WC requires at least: 7.5
+ * WC tested up to: 7.8
  * Requires PHP: 7.3
  * Copyright 2020 WP Desk Ltd.
  * This program is free software; you can redistribute it and/or modify
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* THESE TWO VARIABLES CAN BE CHANGED AUTOMATICALLY */
-$plugin_version = '1.0.4';
+$plugin_version = '1.0.5';
 $plugin_release_timestamp = '2022-12-15 10:29';
 
 $plugin_name        = 'Custom Price for WooCommerce';
