@@ -2,10 +2,10 @@
 
 Contributors: wpdesk,piotrpo,marcinkolanko
 Donate link: https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/
-Tags: custom price, woocommerce price, name your price, price on request, call for price
+Tags: custom price, name your price woocommerce, name your price, price on request, call for price
 Requires at least: 5.0
 Tested up to: 6.2
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,9 @@ Custom Price for WooCommerce - the plugin to add the custom price field for prod
 
 == Description ==
 
-<strong>Use the plugin to let your customers set the custom product prices. The new price will be based on user input. Use the Custom Price plugin to let your clients pay what they want.</strong>
+**Use the plugin to let your customers set the custom product prices. The new price will be based on user input. Use the Custom Price plugin to let your clients pay what they want.**
+
+🚀🚀🚀
 
 By default, in WooCommerce you set the fixed product prices. But sometimes you need to give the option to change the price to your customers. The plugin will add a custom price field for the products you want.
 
@@ -22,21 +24,22 @@ By default, in WooCommerce you set the fixed product prices. But sometimes you n
 
 == When to use custom prices in WooCommerce ==
 
-* Let your customers add the WooCommerce product to the cart with a new price
-* When you need to have in WooCommerce the product with a customized price based on user input
-* Give your donors a name your price option for donations
-* Customers would like to set their own prices for gift cards. The plugin is compatible with [Flexible PDF Coupons](https://wordpress.org/plugins/flexible-coupons/)
-* Cover in your store the 'Pay What You Want' scenarios
-* Implement the price on request in your store based on the customized price field
-* Add some new products when you need a Call for Price or Price on Demand feature
-* Use customer-adjusted prices to upsell products, increase your sales, and promote your store
+* You'd like customer to *input price* on the WooCommerce product page
+* You'd like to create a WooCommerce product with a customer choosen price
+* You'd like to enable the *name your price* option for *donations*
+* You'd like to enable own prices for PDF gift cards. The plugin is compatible with [**Flexible PDF Coupons**](https://wordpress.org/plugins/flexible-coupons/)
+* You'd like to cover the *Pay What You Want* scenarios
+* You'd like to implement the price requests in your store based on the customized price field
+* You'd like to add new products when you need a *Call for Price* or *Price on Demand* feature
+* You'd like to set up customer-adjusted prices to upsell products, *increase your sales*, and promote your store
+* Youd'like to create *online bill pay form* on the WooCommerce product page. [**Add new fields from with**](https://wordpress.org/plugins/flexible-product-fields/)
 
 == Features ==
 
-* Use for Simple and Variable Products
-* Simple settings
-* Set the Custom Price Label globally & also for each WooCommerce product and variations
-* Seamless integration with [Flexible PDF Coupons](https://wordpress.org/plugins/flexible-coupons/)
+* ✅ Use for Simple and Variable Products
+* ✅ Simple settings
+* ✅ Set the Custom Price Label globally & also for each WooCommerce product and variations
+* ✅ Seamless integration with [**Flexible PDF Coupons**](https://wordpress.org/plugins/flexible-coupons/)
 
 You may also use additional features of the Custom Price for WooCommerce PRO! Let's see them below.
 
@@ -52,11 +55,11 @@ You may also use additional features of the Custom Price for WooCommerce PRO! Le
 * <strong>PRO</strong> Hide Minimum and Maximum Price,
 * <strong>PRO</strong> Add to Cart Button Text.
 
-If you need such options, [upgrade to PRO now &rarr;](https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wordpress-org&utm_medium=link&utm_campaign=custom-price)
+If you need such options, [**upgrade to PRO now &rarr;**](https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wordpress-org&utm_medium=link&utm_campaign=custom-price)
 
 == Premium Live Demo ==
 
-You may test Custom Price for WooCommerce (free and PRO) and all of our plugins in [your free demo](https://demo.wpdesk.org/).
+You may test Custom Price for WooCommerce (free and PRO) and all of our plugins in [**your free demo**](https://demo.wpdesk.org/).
 
 == Languages ==
 
@@ -77,11 +80,11 @@ In the future, we plan to add the following features to the plugin to make it mo
 
 * Graphical presentation of price options,
 * Custom Price slider and tiles,
-* Steps and Incrementent Arrows for the price,
+* Steps and Incrementent Arrows for the *name your price* option,
 * Customizable notice after adding the product to the cart,
 * Change the default position of the price field.
 
-If you have any questions about these features or any other interesting ideas - [let us know!](https://www.wpdesk.net/get-support/?subject=Pre-sale) :)
+If you have questions, feature requests, or any interesting ideas - [let us know!](https://www.wpdesk.net/get-support/?subject=Pre-sale) 🙂
 
 == Installation ==
 
@@ -101,7 +104,7 @@ Yes, you may enable the field for Simple and Variable WooCommerce Products. For 
 
 = Can I enable the feature for other types of products? =
 
-Yes. The PRO version of the plugin supports custom prices for products added by WooCommerce Subscription. So, you can let your customers change the price of simple and variable subscription-based products too.
+Yes. The PRO version of the plugin supports option of *name your price* for WooCommerce Subscriptions products. So, you can let your customers change the price of simple and variable subscription-based products too.
 
 = Can I change the price label for all WooCommerce products? =
 
@@ -109,7 +112,7 @@ Yes, you can set that globally. Go to WooCommerce -> Settings -> Products -> Cus
 
 = Why customize the label of the custom price field? =
 
-That's useful when you want to add a short description or instructions. For example, for 'Pay What You Want', price on request, call for price, upsell products, or any marketing scenarios you wish to have in your WooCommerce.
+That's useful when you want to add a short description or instructions. For example, for *Pay What You Want*, *price on request*, *call for price*, *upsell products*, *name a price* or any marketing scenarios you wish to have in your WooCommerce.
 
 = How to define the minimum or maximum custom price? =
 
@@ -117,7 +120,7 @@ You can add the information about the recommended (minimum and maximum) price in
 
 = Is there a way to suggest the price? =
 
-You may use the Suggest the price option in PRO. In the free version of the plugin, you can add a text e.g. in the product description, or use the label of the new price field.
+You may use the *Suggest the price* option in PRO. In the free version of the plugin, you can add a text e.g. in the product description, or use the label of the new price field.
 
 = Can I change the text of the Add to Cart button? =
 
@@ -125,7 +128,7 @@ It's possible in the PRO version of the plugin.
 
 = Customizable Price for WooCommerce Gift Cards =
 
-You may let your customers decide and set their own price of vouchers and gift cards as well. If you need the free plugin to create beautiful PDF gift cards and vouchers - use [Flexible PDF Coupons](https://wordpress.org/plugins/flexible-coupons/).
+You may let your customers name a price of PDF vouchers and gift cards as well. If you need the free plugin to create beautiful PDF gift cards and vouchers - use [Flexible PDF Coupons](https://wordpress.org/plugins/flexible-coupons/).
 
 = How to configure the plugin? =
 
@@ -137,9 +140,19 @@ We provide limited support for the free version on the plugin's [Support Forum](
 
 In the PRO version, you get the priority e-mail support as well as all PRO features. [Upgrade Now &rarr;](https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wordpress-org&utm_medium=link&utm_campaign=custom-price)
 
-= Is there a demo? =
-
 Yes. You can test the plugin in your [free demo](https://demo.wpdesk.org/).
+
+= How does the pay bill form can work? =
+
+Create a product called 'Pay Bill'. You may add new fields such as invoice number using [Flexible Product Fields &rarr;](https://wordpress.org/plugins/flexible-product-fields/).
+Payment can be processed via WooCommerce and payment gateways.
+Issue invoices using the [Flexible Invoices WooCommerce and WordPress &rarr;](https://wordpress.org/plugins/flexible-invoices/).
+
+= More ways for name your price sceenarios =
+
+* Integrate Custom Price for WooCommerce with external plugins including Flexible Coupons, Flexible Product Fields, WooCommerce Subscriptions, and more!
+* Create variable products, only one of which will support the name your price scenario,
+* Change the labels to suit your store scenario.
 
 = Where can I read more about the plugin? =
 
@@ -162,6 +175,9 @@ Read some articles and see how to use the plugin in your WooCommerce.
 9. Suggest Your Price - Free Plugin
 
 == Changelog ==
+
+= 1.0.6 - 2023-08-02 =
+* Readme update
 
 = 1.0.5 - 2023-06-15 =
 * Added support for WordPress 6.2
