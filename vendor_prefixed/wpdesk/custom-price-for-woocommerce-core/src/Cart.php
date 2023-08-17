@@ -84,9 +84,15 @@ class Cart implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
      *
      * @since 1.0
      */
-    public function add_cart_item_data(array $cart_item_data, int $product_id, int $variation_id) : array
+    public function add_cart_item_data(array $cart_item_data, $product_id, $variation_id) : array
     {
         // phpcs:disable WordPress.Security.NonceVerification
+        // phpcs:enable
+        if (!\is_scalar($product_id) || !\is_scalar($variation_id)) {
+            return $cart_item_data;
+        }
+        $product_id = (int) $product_id;
+        $variation_id = (int) $variation_id;
         // An NYP item can either be a product or variation.
         $cpw_id = $variation_id ? $variation_id : $product_id;
         $suffix = \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_suffix($cpw_id);

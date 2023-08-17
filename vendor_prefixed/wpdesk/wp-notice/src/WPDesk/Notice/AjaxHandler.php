@@ -16,6 +16,7 @@ class AjaxHandler implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
     use PluginAccess;
     const POST_FIELD_NOTICE_NAME = 'notice_name';
     const POST_FIELD_SOURCE = 'source';
+    const POST_FIELD_SECURITY = 'security';
     const SCRIPTS_VERSION = '4';
     const SCRIPT_HANDLE = 'wpdesk_notice';
     /**
@@ -48,8 +49,7 @@ class AjaxHandler implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
      */
     public function enqueueAdminScripts()
     {
-        $suffix = \defined('SCRIPT_DEBUG') && \SCRIPT_DEBUG ? '' : '.min';
-        \wp_register_script(self::SCRIPT_HANDLE, \trailingslashit($this->assetsURL) . 'js/notice' . $suffix . '.js', array('jquery'), self::SCRIPTS_VERSION);
+        \wp_register_script(self::SCRIPT_HANDLE, \trailingslashit($this->assetsURL) . 'js/notice.js', ['jquery'], self::SCRIPTS_VERSION);
         \wp_enqueue_script(self::SCRIPT_HANDLE);
     }
     /**
@@ -73,11 +73,18 @@ class AjaxHandler implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
             } else {
                 $source = null;
             }
-            \update_option(\CPWFreeVendor\WPDesk\Notice\PermanentDismissibleNotice::OPTION_NAME_PREFIX . $noticeName, \CPWFreeVendor\WPDesk\Notice\PermanentDismissibleNotice::OPTION_VALUE_DISMISSED);
-            \do_action('wpdesk_notice_dismissed_notice', $noticeName, $source);
+            $security = $_POST[self::POST_FIELD_SECURITY] ?? '';
+            $option_name = \CPWFreeVendor\WPDesk\Notice\PermanentDismissibleNotice::OPTION_NAME_PREFIX . $noticeName;
+            if (\wp_verify_nonce($security, $option_name)) {
+                \update_option($option_name, \CPWFreeVendor\WPDesk\Notice\PermanentDismissibleNotice::OPTION_VALUE_DISMISSED);
+                \do_action('wpdesk_notice_dismissed_notice', $noticeName, $source);
+                if (\defined('DOING_AJAX') && \DOING_AJAX) {
+                    \wp_send_json_success();
+                }
+            }
         }
         if (\defined('DOING_AJAX') && \DOING_AJAX) {
-            die;
+            \wp_send_json_error();
         }
     }
 }

@@ -26,14 +26,14 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @param string $source
      */
-    public function clear($source = '')
+    public function clear($source = '') : void
     {
         $this->originalWCLogger->clear($source);
     }
     /**
      * Method added for compatibility with \WC_Logger
      */
-    public function clear_expired_logs()
+    public function clear_expired_logs() : void
     {
         $this->originalWCLogger->clear_expired_logs();
     }
@@ -47,7 +47,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @deprecated
      */
-    public function add($handle, $message, $level = \WC_Log_Levels::NOTICE)
+    public function add($handle, $message, $level = \WC_Log_Levels::NOTICE) : void
     {
         $this->log($message, $level);
     }
@@ -59,11 +59,11 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function emergency($message, $context = array())
+    public function emergency($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::EMERGENCY, $message, $context);
     }
-    public function log($level, $message, $context = [])
+    public function log($level, $message, $context = []) : void
     {
         $this->monolog->log($level, $message, $context);
     }
@@ -78,7 +78,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function alert($message, $context = array())
+    public function alert($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::ALERT, $message, $context);
     }
@@ -92,7 +92,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function critical($message, $context = array())
+    public function critical($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::CRITICAL, $message, $context);
     }
@@ -105,7 +105,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function error($message, $context = array())
+    public function error($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::ERROR, $message, $context);
     }
@@ -120,7 +120,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function warning($message, $context = array())
+    public function warning($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::WARNING, $message, $context);
     }
@@ -132,7 +132,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function notice($message, $context = array())
+    public function notice($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::NOTICE, $message, $context);
     }
@@ -146,7 +146,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function info($message, $context = array())
+    public function info($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::INFO, $message, $context);
     }
@@ -158,7 +158,7 @@ class WooCommerceMonologPlugin implements \WC_Logger_Interface
      *
      * @return void
      */
-    public function debug($message, $context = array())
+    public function debug($message, $context = array()) : void
     {
         $this->log(\Psr\Log\LogLevel::DEBUG, $message, $context);
     }

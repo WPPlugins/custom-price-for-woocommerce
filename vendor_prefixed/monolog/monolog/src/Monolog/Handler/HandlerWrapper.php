@@ -1,5 +1,6 @@
 <?php
 
+declare (strict_types=1);
 /*
  * This file is part of the Monolog package.
  *
@@ -29,75 +30,90 @@ use CPWFreeVendor\Monolog\Formatter\FormatterInterface;
  *
  * @author Alexey Karapetov <alexey@karapetov.com>
  */
-class HandlerWrapper implements \CPWFreeVendor\Monolog\Handler\HandlerInterface, \CPWFreeVendor\Monolog\ResettableInterface
+class HandlerWrapper implements \CPWFreeVendor\Monolog\Handler\HandlerInterface, \CPWFreeVendor\Monolog\Handler\ProcessableHandlerInterface, \CPWFreeVendor\Monolog\Handler\FormattableHandlerInterface, \CPWFreeVendor\Monolog\ResettableInterface
 {
     /**
      * @var HandlerInterface
      */
     protected $handler;
-    /**
-     * HandlerWrapper constructor.
-     * @param HandlerInterface $handler
-     */
     public function __construct(\CPWFreeVendor\Monolog\Handler\HandlerInterface $handler)
     {
         $this->handler = $handler;
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function isHandling(array $record)
+    public function isHandling(array $record) : bool
     {
         return $this->handler->isHandling($record);
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function handle(array $record)
+    public function handle(array $record) : bool
     {
         return $this->handler->handle($record);
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function handleBatch(array $records)
+    public function handleBatch(array $records) : void
     {
-        return $this->handler->handleBatch($records);
+        $this->handler->handleBatch($records);
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function pushProcessor($callback)
+    public function close() : void
     {
-        $this->handler->pushProcessor($callback);
-        return $this;
+        $this->handler->close();
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function popProcessor()
+    public function pushProcessor(callable $callback) : \CPWFreeVendor\Monolog\Handler\HandlerInterface
     {
-        return $this->handler->popProcessor();
+        if ($this->handler instanceof \CPWFreeVendor\Monolog\Handler\ProcessableHandlerInterface) {
+            $this->handler->pushProcessor($callback);
+            return $this;
+        }
+        throw new \LogicException('The wrapped handler does not implement ' . \CPWFreeVendor\Monolog\Handler\ProcessableHandlerInterface::class);
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function setFormatter(\CPWFreeVendor\Monolog\Formatter\FormatterInterface $formatter)
+    public function popProcessor() : callable
     {
-        $this->handler->setFormatter($formatter);
-        return $this;
+        if ($this->handler instanceof \CPWFreeVendor\Monolog\Handler\ProcessableHandlerInterface) {
+            return $this->handler->popProcessor();
+        }
+        throw new \LogicException('The wrapped handler does not implement ' . \CPWFreeVendor\Monolog\Handler\ProcessableHandlerInterface::class);
     }
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public function getFormatter()
+    public function setFormatter(\CPWFreeVendor\Monolog\Formatter\FormatterInterface $formatter) : \CPWFreeVendor\Monolog\Handler\HandlerInterface
     {
-        return $this->handler->getFormatter();
+        if ($this->handler instanceof \CPWFreeVendor\Monolog\Handler\FormattableHandlerInterface) {
+            $this->handler->setFormatter($formatter);
+            return $this;
+        }
+        throw new \LogicException('The wrapped handler does not implement ' . \CPWFreeVendor\Monolog\Handler\FormattableHandlerInterface::class);
+    }
+    /**
+     * {@inheritDoc}
+     */
+    public function getFormatter() : \CPWFreeVendor\Monolog\Formatter\FormatterInterface
+    {
+        if ($this->handler instanceof \CPWFreeVendor\Monolog\Handler\FormattableHandlerInterface) {
+            return $this->handler->getFormatter();
+        }
+        throw new \LogicException('The wrapped handler does not implement ' . \CPWFreeVendor\Monolog\Handler\FormattableHandlerInterface::class);
     }
     public function reset()
     {
         if ($this->handler instanceof \CPWFreeVendor\Monolog\ResettableInterface) {
-            return $this->handler->reset();
+            $this->handler->reset();
         }
     }
 }

@@ -31,7 +31,7 @@ class OptInPage implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
     }
     public function add_submenu_page()
     {
-        \add_submenu_page(null, 'WP Desk Tracker', 'WP Desk Tracker', 'manage_options', 'wpdesk_tracker_' . $this->plugin_slug, array($this, 'wpdesk_tracker_page'));
+        \add_submenu_page('', 'WP Desk Tracker', 'WP Desk Tracker', 'manage_options', 'wpdesk_tracker_' . $this->plugin_slug, array($this, 'wpdesk_tracker_page'));
     }
     public function wpdesk_tracker_page()
     {

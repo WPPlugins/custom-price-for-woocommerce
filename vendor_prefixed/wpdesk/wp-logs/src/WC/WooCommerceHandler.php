@@ -20,7 +20,7 @@ class WooCommerceHandler extends \CPWFreeVendor\Monolog\Handler\AbstractProcessi
      * @param  array $record
      * @return void
      */
-    protected function write(array $record)
+    protected function write(array $record) : void
     {
         $context = \array_merge(['source' => $this->channel], $record['extra'], $record['context']);
         $this->wc_logger->log($this->convertMonologLevelToWC($record['level']), $record['message'], $context);
@@ -29,7 +29,7 @@ class WooCommerceHandler extends \CPWFreeVendor\Monolog\Handler\AbstractProcessi
      * @param int $level
      * @return string
      */
-    private function convertMonologLevelToWC($level)
+    private function convertMonologLevelToWC($level) : string
     {
         return \CPWFreeVendor\Monolog\Logger::getLevelName($level);
     }

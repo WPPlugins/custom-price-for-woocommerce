@@ -9,7 +9,7 @@ if (!\defined('ABSPATH')) {
 ?>
 <script type="text/javascript">
     <?php 
-include \dirname(__FILE__) . '/../../../../assets/js/notice.min.js';
+include \dirname(__FILE__, 5) . '/assets/js/notice.js';
 ?>
 </script>
 <?php 
