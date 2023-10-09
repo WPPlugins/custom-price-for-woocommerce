@@ -31,9 +31,8 @@ class Plugin extends AbstractPlugin implements HookableCollection, Activateable 
 		$this->plugin_info = $plugin_info;
 		parent::__construct( $this->plugin_info );
 
-		$this->docs_url     = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/docs/wlasna-cena-produktu-woocommerce' : 'https://www.wpdesk.net/docs/docs-custom-price-for-woocommerce';
-		$this->support_url  = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/support/' : 'https://www.wpdesk.net/support/';
 		$this->settings_url = admin_url( 'admin.php?page=wc-settings&tab=products&section=cpw' );
+		$this->docs_url     = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/docs/wlasna-cena-produktu-woocommerce' : 'https://www.wpdesk.net/docs/docs-custom-price-for-woocommerce';
 	}
 
 	/**
@@ -51,5 +50,31 @@ class Plugin extends AbstractPlugin implements HookableCollection, Activateable 
 
 	public function activate() {
 		( new Install() )->add_settings();
+	}
+
+	/**
+	 * Links filter.
+	 *
+	 * @param array $links Links.
+	 *
+	 * @return array
+	 */
+	public function links_filter( $links ) {
+		$links = parent::links_filter( $links );
+		// remove support link
+		unset( $links[2] );
+
+		$upgrade_url = \get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/wlasna-cena-produktu-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=plugin-list' : 'https://wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=plugin-list';
+		if ( ! \is_plugin_active( 'custom-price-for-woocommerce-pro/custom-price-for-woocommerce-pro.php' ) ) {
+			$links[] = '<a href="' . esc_url( $upgrade_url ) . '" target="_blank" style="color:#FF9743;font-weight:bold;">' . __( 'Upgrade to PRO', 'custom-price-for-woocommerce-pro' ) . ' &rarr;</a>';
+		}
+
+		if ( array_key_exists( 'deactivate', $links ) ) {
+			$deactivate_value = $links['deactivate'];
+			unset( $links['deactivate'] );
+			$links['deactivate'] = $deactivate_value;
+		}
+
+		return $links;
 	}
 }
