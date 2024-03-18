@@ -31,7 +31,7 @@ class Plugin extends AbstractPlugin implements HookableCollection, Activateable 
 		$this->plugin_info = $plugin_info;
 		parent::__construct( $this->plugin_info );
 
-		$this->settings_url = admin_url( 'admin.php?page=wc-settings&tab=products&section=cpw' );
+		$this->settings_url = admin_url( 'admin.php?page=wc-settings&tab=custom_price' );
 		$this->docs_url     = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/docs/wlasna-cena-produktu-woocommerce' : 'https://www.wpdesk.net/docs/docs-custom-price-for-woocommerce';
 	}
 

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit5394127be9468a5007ade53d0de93659
+class ComposerStaticInit49b8516dfd4b6b23cb9422c599f5508c
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
@@ -174,7 +174,6 @@ class ComposerStaticInit5394127be9468a5007ade53d0de93659
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Admin\\Install' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Admin/Install.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Admin\\Product\\ProductFields' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Admin/Product/ProductFields.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Admin\\Product\\SaveProductMeta' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Admin/Product/SaveProductMeta.php',
-        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Admin\\SettingsTab' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Admin/SettingsTab.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Cart' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Cart.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Compatibility\\Core\\CoreCompatibility' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Compatibility/Core/CoreCompatibility.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Compatibility\\ExtensionSupport' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Compatibility/ExtensionSupport.php',
@@ -189,6 +188,26 @@ class ComposerStaticInit5394127be9468a5007ade53d0de93659
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Helper' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Helper.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Integration' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Integration.php',
         'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Order' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Order.php',
+        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Settings\\SettingsIntegration' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Settings/SettingsIntegration.php',
+        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Settings\\SettingsPage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Settings/SettingsPage.php',
+        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Settings\\Tabs\\BaseTab' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Settings/Tabs/BaseTab.php',
+        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Settings\\Tabs\\GeneralTab' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Settings/Tabs/GeneralTab.php',
+        'CPWFreeVendor\\WPDesk\\Library\\CustomPrice\\Settings\\Tabs\\SupportTab' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/custom-price-for-woocommerce-core/src/Settings/Tabs/SupportTab.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Abstracts\\BoxInterface' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Abstracts/BoxInterface.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Api\\Client' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Api/Client.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Assets' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Assets.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxRenderer' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxRenderer.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\Box' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/Box.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\ImageBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/ImageBox.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\SimpleBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/SimpleBox.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\SliderBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/SliderBox.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\UnknownBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/UnknownBox.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\BoxType\\VideoBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/BoxType/VideoBox.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Helpers\\BBCodes' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Helpers/BBCodes.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Helpers\\Cache' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Helpers/Cache.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\Helpers\\Markers' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/Helpers/Markers.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\Boxes\\MarketingBoxes' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/Boxes/MarketingBoxes.php',
+        'CPWFreeVendor\\WPDesk\\Library\\Marketing\\RatePlugin\\RateBox' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-marketing/src/RatePlugin/RateBox.php',
         'CPWFreeVendor\\WPDesk\\Logger\\BasicLoggerFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/BasicLoggerFactory.php',
         'CPWFreeVendor\\WPDesk\\Logger\\LoggerFacade' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/LoggerFacade.php',
         'CPWFreeVendor\\WPDesk\\Logger\\LoggerFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/LoggerFactory.php',
@@ -320,9 +339,9 @@ class ComposerStaticInit5394127be9468a5007ade53d0de93659
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit5394127be9468a5007ade53d0de93659::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit5394127be9468a5007ade53d0de93659::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit5394127be9468a5007ade53d0de93659::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit49b8516dfd4b6b23cb9422c599f5508c::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit49b8516dfd4b6b23cb9422c599f5508c::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit49b8516dfd4b6b23cb9422c599f5508c::$classMap;
 
         }, null, ClassLoader::class);
     }

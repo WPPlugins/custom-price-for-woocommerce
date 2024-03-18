@@ -12,7 +12,7 @@
 	"config": {
 		"sort-packages": true,
 		"platform": {
-			"php": "7.3"
+			"php": "7.3.33"
 		},
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,
@@ -40,13 +40,13 @@
 	},
 	"require-dev": {
 		"10up/wp_mock": "*",
-		"phpunit/phpunit": "<7",
+		"phpunit/phpunit": "^9",
 		"wp-coding-standards/wpcs": "^2.3",
 		"wpdesk/wp-logs": "^1.7",
 		"wpdesk/wp-codeception": "^2",
 		"wpdesk/wp-plugin-flow-free": "*",
 		"wpdesk/wp-wpdesk-composer": "^2",
-		"wpdesk/custom-price-for-woocommerce-core": "^1.0.1",
+		"wpdesk/custom-price-for-woocommerce-core": "^1.1.0",
 		"wpdesk/ltv-dashboard-widget": "^1"
 	},
 	"autoload-dev": {

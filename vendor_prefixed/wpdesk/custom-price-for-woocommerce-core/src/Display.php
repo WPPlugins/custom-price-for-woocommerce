@@ -78,10 +78,10 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
     public function register_scripts()
     {
         $this->cpw_style();
-        \wp_register_script('accounting', $this->plugin_url . '/assets/js/frontend/accounting.js', ['jquery'], '0.4.2', \true);
+        \wp_register_script('accounting', $this->plugin_url . 'assets/js/frontend/accounting.js', ['jquery'], '0.4.2', \true);
         $suffix = \defined('SCRIPT_DEBUG') && \SCRIPT_DEBUG ? '' : '';
         //'.min';
-        \wp_register_script('woocommerce-cpw', $this->plugin_url . '/assets/js/frontend/front' . $suffix . '.js', ['jquery', 'accounting'], \time(), \true);
+        \wp_register_script('woocommerce-cpw', $this->plugin_url . 'assets/js/frontend/front' . $suffix . '.js', ['jquery', 'accounting'], \time(), \true);
     }
     /**
      * Load a little stylesheet.
@@ -93,7 +93,7 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
     {
         $suffix = \defined('SCRIPT_DEBUG') && \SCRIPT_DEBUG ? '' : '';
         //'.min';
-        \wp_enqueue_style('woocommerce-cpw', $this->plugin_url . '/assets/css/frontend/front' . $suffix . '.css', \false, \time());
+        \wp_enqueue_style('woocommerce-cpw', $this->plugin_url . 'assets/css/frontend/front' . $suffix . '.css', \false, \time());
         \wp_style_add_data('woocommerce-cpw', 'rtl', 'replace');
         if ($suffix) {
             \wp_style_add_data('woocommerce-cpw', 'suffix', '.min');

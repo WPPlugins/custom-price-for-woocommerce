@@ -113,7 +113,13 @@ class ProductFields implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookab
         \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_price_label[{$loop}]" : '_price_label', 'class' => 'short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-full' : '', 'label' => \__('Price Label', 'custom-price-for-woocommerce-free'), 'desc_tip' => 'true', 'description' => \__('Label for input price.', 'custom-price-for-woocommerce-free'), 'data_type' => '', 'value' => !empty($field_value) ? $field_value : $option_value]);
         $buy_pro_url = \get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/wlasna-cena-produktu-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=edit-product' : 'https://wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=edit-product';
         if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Integration::is_super()) {
-            echo '<p class="form-field form-row full pro-description"><a href="' . \esc_url($buy_pro_url) . '">' . \esc_html__('Upgrade to PRO to enable additional features!', 'custom-price-for-woocommerce-free') . '</a></p>';
+            \printf(
+                // translators: Upgrade to PRO link.
+                \esc_html__('%1$sUpgrade to PRO →%2$s and enable options below%3$s', 'custom-price-for-woocommerce-free'),
+                '<p class="form-field form-row full pro-description" style="font-weight: bold;"><a href="' . \esc_url($buy_pro_url) . '" target="_blank" style="color: #ff9743;">',
+                '</a>',
+                '</p>'
+            );
         }
         if (\class_exists('\WC_Subscriptions') && $show_billing_period_options) {
             \woocommerce_wp_checkbox(['id' => '_variable_billing', 'wrapper_class' => 'show_if_subscription', 'label' => \__('Variable Billing Period', 'custom-price-for-woocommerce-free'), 'description' => \__('Allow the customer to set the billing period.', 'custom-price-for-woocommerce-free')]);
