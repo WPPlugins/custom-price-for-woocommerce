@@ -7,7 +7,7 @@ class SettingsPage extends \WC_Settings_Page
     public function __construct()
     {
         $this->id = 'custom_price';
-        $this->label = \__('Custom Price', 'custom-price-for-woocommerce-free');
+        $this->label = \__('Custom Price', 'custom-price-for-woocommerce');
         parent::__construct();
     }
     /**

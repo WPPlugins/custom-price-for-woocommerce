@@ -18,7 +18,7 @@ class SupportTab extends \CPWFreeVendor\WPDesk\Library\CustomPrice\Settings\Tabs
     {
         $this->renderer = $renderer;
         $this->tab_id = 'support';
-        $this->tab_label = \__('Start Here', 'custom-price-for-woocommerce-free');
+        $this->tab_label = \__('Start Here', 'custom-price-for-woocommerce');
     }
     public function hooks()
     {

@@ -64,9 +64,14 @@ class Plugin extends AbstractPlugin implements HookableCollection, Activateable 
 		// remove support link
 		unset( $links[2] );
 
+		$start_here_url  = admin_url( 'admin.php?page=wc-settings&tab=custom_price&section=support' );
+		$start_here_link = '<a style="font-weight:700; color: #007050" href="' . $start_here_url . '">' . __( 'Start Here', 'custom-price-for-woocommerce' ) . '</a>';
+		// first link
+		array_unshift( $links, $start_here_link );
+
 		$upgrade_url = \get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/wlasna-cena-produktu-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=plugin-list' : 'https://wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=plugin-list';
 		if ( ! \is_plugin_active( 'custom-price-for-woocommerce-pro/custom-price-for-woocommerce-pro.php' ) ) {
-			$links[] = '<a href="' . esc_url( $upgrade_url ) . '" target="_blank" style="color:#FF9743;font-weight:bold;">' . __( 'Upgrade to PRO', 'custom-price-for-woocommerce-pro' ) . ' &rarr;</a>';
+			$links[] = '<a href="' . esc_url( $upgrade_url ) . '" target="_blank" style="color:#FF9743;font-weight:bold;">' . __( 'Upgrade to PRO', 'custom-price-for-woocommerce' ) . ' &rarr;</a>';
 		}
 
 		if ( array_key_exists( 'deactivate', $links ) ) {

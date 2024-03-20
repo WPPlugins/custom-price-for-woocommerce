@@ -36,7 +36,7 @@ class ProductFields implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookab
         ?>]" <?php 
         \checked($variation_is_cpw, 'yes');
         ?> /> <?php 
-        \esc_html_e('Custom Price', 'custom-price-for-woocommerce-free');
+        \esc_html_e('Custom Price', 'custom-price-for-woocommerce');
         ?>
 		</label>
 		<?php 
@@ -104,53 +104,53 @@ class ProductFields implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookab
     }
     public function add_enable_custom_price_input($product_object)
     {
-        \woocommerce_wp_checkbox(['id' => '_cpw', 'wrapper_class' => '', 'value' => $product_object->get_meta('_cpw', \true), 'data_type' => 'price', 'label' => \__('Custom price', 'custom-price-for-woocommerce-free'), 'description' => '<span class="custom_price">' . \__('Turn on custom price', 'custom-price-for-woocommerce-free') . '</span>', 'default' => 'no']);
+        \woocommerce_wp_checkbox(['id' => '_cpw', 'wrapper_class' => '', 'value' => $product_object->get_meta('_cpw', \true), 'data_type' => 'price', 'label' => \__('Custom price', 'custom-price-for-woocommerce'), 'description' => '<span class="custom_price">' . \__('Turn on custom price', 'custom-price-for-woocommerce') . '</span>', 'default' => 'no']);
     }
     public function get_product_fields($product_object, $show_billing_period_options, $loop = \false)
     {
         $field_value = \sanitize_text_field($product_object->get_meta('_price_label', \true));
-        $option_value = \get_option('woocommerce_cpw_label_text', \esc_html__('Price', 'custom-price-for-woocommerce-free'));
-        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_price_label[{$loop}]" : '_price_label', 'class' => 'short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-full' : '', 'label' => \__('Price Label', 'custom-price-for-woocommerce-free'), 'desc_tip' => 'true', 'description' => \__('Label for input price.', 'custom-price-for-woocommerce-free'), 'data_type' => '', 'value' => !empty($field_value) ? $field_value : $option_value]);
+        $option_value = \get_option('woocommerce_cpw_label_text', \esc_html__('Price', 'custom-price-for-woocommerce'));
+        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_price_label[{$loop}]" : '_price_label', 'class' => 'short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-full' : '', 'label' => \__('Price Label', 'custom-price-for-woocommerce'), 'desc_tip' => 'true', 'description' => \__('Label for input price.', 'custom-price-for-woocommerce'), 'data_type' => '', 'value' => !empty($field_value) ? $field_value : $option_value]);
         $buy_pro_url = \get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/wlasna-cena-produktu-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=edit-product' : 'https://wpdesk.net/products/custom-price-for-woocommerce-pro/?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=custom-price-pro&utm_content=edit-product';
         if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Integration::is_super()) {
             \printf(
                 // translators: Upgrade to PRO link.
-                \esc_html__('%1$sUpgrade to PRO →%2$s and enable options below%3$s', 'custom-price-for-woocommerce-free'),
+                \esc_html__('%1$sUpgrade to PRO →%2$s and enable options below%3$s', 'custom-price-for-woocommerce'),
                 '<p class="form-field form-row full pro-description" style="font-weight: bold;"><a href="' . \esc_url($buy_pro_url) . '" target="_blank" style="color: #ff9743;">',
                 '</a>',
                 '</p>'
             );
         }
         if (\class_exists('\WC_Subscriptions') && $show_billing_period_options) {
-            \woocommerce_wp_checkbox(['id' => '_variable_billing', 'wrapper_class' => 'show_if_subscription', 'label' => \__('Variable Billing Period', 'custom-price-for-woocommerce-free'), 'description' => \__('Allow the customer to set the billing period.', 'custom-price-for-woocommerce-free')]);
+            \woocommerce_wp_checkbox(['id' => '_variable_billing', 'wrapper_class' => 'show_if_subscription', 'label' => \__('Variable Billing Period', 'custom-price-for-woocommerce'), 'description' => \__('Allow the customer to set the billing period.', 'custom-price-for-woocommerce')]);
         }
-        \woocommerce_wp_select(['id' => \is_int($loop) ? "variation_suggested_price_type[{$loop}]" : '_suggested_price_type', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'value' => $product_object->get_meta('_suggested_price_type', \true), 'data_type' => 'price', 'label' => \__('Suggested Price', 'custom-price-for-woocommerce-free'), 'options' => ['0' => \__('Disabled', 'custom-price-for-woocommerce-free'), '1' => \__('Show as description', 'custom-price-for-woocommerce-free'), '2' => \__('Set amount to input as value', 'custom-price-for-woocommerce-free'), '3' => \__('Set amount to input as placeholder', 'custom-price-for-woocommerce-free')], 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes(), 'default' => 'no']);
-        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_suggested_price[{$loop}]" : '_suggested_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last' : '', 'label' => \__('Suggested price amount', 'custom-price-for-woocommerce-free') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Price to replace the default price string.  Leave blank to not suggest a price.', 'custom-price-for-woocommerce-free'), 'data_type' => 'price', 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes(), 'value' => $product_object->get_meta('_suggested_price', \true)]);
+        \woocommerce_wp_select(['id' => \is_int($loop) ? "variation_suggested_price_type[{$loop}]" : '_suggested_price_type', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'value' => $product_object->get_meta('_suggested_price_type', \true), 'data_type' => 'price', 'label' => \__('Suggested Price', 'custom-price-for-woocommerce'), 'options' => ['0' => \__('Disabled', 'custom-price-for-woocommerce'), '1' => \__('Show as description', 'custom-price-for-woocommerce'), '2' => \__('Set amount to input as value', 'custom-price-for-woocommerce'), '3' => \__('Set amount to input as placeholder', 'custom-price-for-woocommerce')], 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes(), 'default' => 'no']);
+        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_suggested_price[{$loop}]" : '_suggested_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last' : '', 'label' => \__('Suggested price amount', 'custom-price-for-woocommerce') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Price to replace the default price string.  Leave blank to not suggest a price.', 'custom-price-for-woocommerce'), 'data_type' => 'price', 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes(), 'value' => $product_object->get_meta('_suggested_price', \true)]);
         if (\class_exists('\WC_Subscriptions') && $show_billing_period_options && \false === $loop) {
-            \woocommerce_wp_select(['id' => '_suggested_billing_period', 'label' => \__('per', 'custom-price-for-woocommerce-free'), 'wrapper_class' => 'show_if_subscription', 'options' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_subscription_period_strings(), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+            \woocommerce_wp_select(['id' => '_suggested_billing_period', 'label' => \__('per', 'custom-price-for-woocommerce'), 'wrapper_class' => 'show_if_subscription', 'options' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_subscription_period_strings(), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         }
         echo '<div class="cpw-row-flex">';
         echo '<div class="cpw-col">';
         // Minimum Price.
-        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_min_price[{$loop}]" : '_min_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'label' => \__('Minimum price', 'custom-price-for-woocommerce-free') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Lowest acceptable price for product. Leave blank to not enforce a minimum. Must be less than or equal to the set suggested price.', 'custom-price-for-woocommerce-free'), 'data_type' => 'price', 'value' => $product_object->get_meta('_min_price', \true), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_min_price[{$loop}]" : '_min_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'label' => \__('Minimum price', 'custom-price-for-woocommerce') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Lowest acceptable price for product. Leave blank to not enforce a minimum. Must be less than or equal to the set suggested price.', 'custom-price-for-woocommerce'), 'data_type' => 'price', 'value' => $product_object->get_meta('_min_price', \true), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         if (\class_exists('\WC_Subscriptions') && $show_billing_period_options && \false === $loop) {
             // Minimum Billing Period.
-            \woocommerce_wp_select(['id' => '_minimum_billing_period', 'label' => \__('per', 'custom-price-for-woocommerce-free'), 'wrapper_class' => 'show_if_subscription', 'options' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_subscription_period_strings(), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+            \woocommerce_wp_select(['id' => '_minimum_billing_period', 'label' => \__('per', 'custom-price-for-woocommerce'), 'wrapper_class' => 'show_if_subscription', 'options' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_subscription_period_strings(), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         }
         echo '</div>';
         echo '<div class="cpw-col">';
         // Option to hide minimum price.
-        \woocommerce_wp_checkbox(['id' => \is_int($loop) ? "variation_hide_cpw_minimum[{$loop}]" : '_hide_cpw_minimum', 'label' => \__('Hide minimum price', 'custom-price-for-woocommerce-free'), 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last form-input-checkbox' : '', 'description' => \__('Option to not show the minimum price on the front end.', 'custom-price-for-woocommerce-free'), 'value' => $product_object->get_meta('_hide_cpw_minimum', \true), 'desc_tip' => \true, 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+        \woocommerce_wp_checkbox(['id' => \is_int($loop) ? "variation_hide_cpw_minimum[{$loop}]" : '_hide_cpw_minimum', 'label' => \__('Hide minimum price', 'custom-price-for-woocommerce'), 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last form-input-checkbox' : '', 'description' => \__('Option to not show the minimum price on the front end.', 'custom-price-for-woocommerce'), 'value' => $product_object->get_meta('_hide_cpw_minimum', \true), 'desc_tip' => \true, 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         echo '</div>';
         echo '</div>';
         echo '<div class="cpw-row-flex">';
         echo '<div class="cpw-col">';
         // Maximum Price.
-        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_maximum_price[{$loop}]" : '_maximum_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'label' => \__('Maximum price', 'custom-price-for-woocommerce-free') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Highest acceptable price for product. Leave blank to not enforce a maximum.', 'custom-price-for-woocommerce-free'), 'data_type' => 'price', 'value' => $product_object->get_meta('_maximum_price', \true), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+        \woocommerce_wp_text_input(['id' => \is_int($loop) ? "variation_maximum_price[{$loop}]" : '_maximum_price', 'class' => 'wc_input_price short', 'wrapper_class' => \is_int($loop) ? 'form-row form-row-first' : '', 'label' => \__('Maximum price', 'custom-price-for-woocommerce') . ' (' . \get_woocommerce_currency_symbol() . ')', 'desc_tip' => 'true', 'description' => \__('Highest acceptable price for product. Leave blank to not enforce a maximum.', 'custom-price-for-woocommerce'), 'data_type' => 'price', 'value' => $product_object->get_meta('_maximum_price', \true), 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         echo '</div>';
         echo '<div class="cpw-col">';
         // Option to hide minimum price.
-        \woocommerce_wp_checkbox(['id' => \is_int($loop) ? "variation_hide_cpw_maximum[{$loop}]" : '_hide_cpw_maximum', 'label' => \__('Hide maximum price', 'custom-price-for-woocommerce-free'), 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last form-input-checkbox' : '', 'description' => \__('Option to not show the maximum price on the front end.', 'custom-price-for-woocommerce-free'), 'value' => $product_object->get_meta('_hide_cpw_maximum', \true), 'desc_tip' => \true, 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
+        \woocommerce_wp_checkbox(['id' => \is_int($loop) ? "variation_hide_cpw_maximum[{$loop}]" : '_hide_cpw_maximum', 'label' => \__('Hide maximum price', 'custom-price-for-woocommerce'), 'wrapper_class' => \is_int($loop) ? 'form-row form-row-last form-input-checkbox' : '', 'description' => \__('Option to not show the maximum price on the front end.', 'custom-price-for-woocommerce'), 'value' => $product_object->get_meta('_hide_cpw_maximum', \true), 'desc_tip' => \true, 'custom_attributes' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_custom_attributes()]);
         echo '</div>';
         echo '</div>';
     }

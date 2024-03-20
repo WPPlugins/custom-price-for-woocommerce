@@ -116,7 +116,7 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
             'currency_format' => \str_replace(['%1$s', '%2$s'], ['%s', '%v'], \get_woocommerce_price_format()),
             // For accounting.js.
             'annual_price_factors' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::annual_price_factors(),
-            'i18n_subscription_string' => \__('%price / %period', 'custom-price-for-woocommerce-free'),
+            'i18n_subscription_string' => \__('%price / %period', 'custom-price-for-woocommerce'),
             'trim_zeros' => \apply_filters('woocommerce_price_trim_zeros', \false) && \wc_get_price_decimals() > 0,
         ];
         \wp_localize_script('woocommerce-cpw', 'woocommerce_cpw_params', \apply_filters('wc_cpw_script_params', $params));
@@ -344,7 +344,7 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
             if (isset($_GET['update-price']) && isset($_GET['_cpwnonce']) && \wp_verify_nonce(\sanitize_key($_GET['_cpwnonce']), 'cpw-nonce')) {
                 $updating_cart_key = \wc_clean(\wp_unslash($_GET['update-price']));
                 if (isset(\WC()->cart->cart_contents[$updating_cart_key])) {
-                    $text = \apply_filters('wc_cpw_single_update_cart_text', \__('Update Cart', 'custom-price-for-woocommerce-free'), $product);
+                    $text = \apply_filters('wc_cpw_single_update_cart_text', \__('Update Cart', 'custom-price-for-woocommerce'), $product);
                 }
             }
         }
@@ -364,7 +364,7 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
         $subscription_terms = \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_subscription_terms_html($product);
         if ($html && $subscription_terms) {
             // Translators: %1$s is minimum price html. %2$s subscription terms.
-            $html = \sprintf(\__('%1$s %2$s', 'custom-price-for-woocommerce-free'), $html, $subscription_terms);
+            $html = \sprintf(\__('%1$s %2$s', 'custom-price-for-woocommerce'), $html, $subscription_terms);
         } elseif ($subscription_terms) {
             $html = $subscription_terms;
         }
@@ -429,11 +429,11 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
     public function add_to_cart_text(string $text, $product) : string
     {
         if (\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::is_cpw($product)) {
-            $cpw_text = \trim(\apply_filters('wc_cpw_add_to_cart_text', \get_option('woocommerce_cpw_button_text', \__('Choose price', 'custom-price-for-woocommerce-free')), $product));
+            $cpw_text = \trim(\apply_filters('wc_cpw_add_to_cart_text', \get_option('woocommerce_cpw_button_text', \__('Choose price', 'custom-price-for-woocommerce')), $product));
             if ('' !== $cpw_text) {
                 $text = $cpw_text;
             } else {
-                $text = \__('Choose price', 'custom-price-for-woocommerce-free');
+                $text = \__('Choose price', 'custom-price-for-woocommerce');
             }
         }
         return $text;
@@ -657,9 +657,9 @@ class Display implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
                 if (isset($cart_item['cpw_period'])) {
                     $edit_in_cart_link = \add_query_arg('cpw-period' . $suffix, $cart_item['cpw_period'], $edit_in_cart_link);
                 }
-                $edit_in_cart_text = \_x('Edit', 'edit in cart link text', 'custom-price-for-woocommerce-free');
+                $edit_in_cart_text = \_x('Edit', 'edit in cart link text', 'custom-price-for-woocommerce');
                 // Translators: %1$s Original cart price string. %2$s URL for edit price link. %3$s text for edit price link.
-                $content = \sprintf(\_x('%1$s<br/><a class="edit_price_in_cart_text edit_in_cart_text" href="%2$s"><small>%3$s</small></a>', 'edit in cart text', 'custom-price-for-woocommerce-free'), $content, \esc_url($edit_in_cart_link), $edit_in_cart_text);
+                $content = \sprintf(\_x('%1$s<br/><a class="edit_price_in_cart_text edit_in_cart_text" href="%2$s"><small>%3$s</small></a>', 'edit in cart text', 'custom-price-for-woocommerce'), $content, \esc_url($edit_in_cart_link), $edit_in_cart_text);
             }
         }
         return $content;

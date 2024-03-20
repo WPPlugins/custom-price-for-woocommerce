@@ -51,7 +51,7 @@ class SaveProductMeta implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
             // Show error if minimum price is higher than the suggested price.
             if ($suggested && $minimum && $minimum > $suggested) {
                 // Translators: %d variation ID.
-                $error_notice = \__('The suggested price must be higher than the minimum for Custom Price products. Please review your prices.', 'custom-price-for-woocommerce-free');
+                $error_notice = \__('The suggested price must be higher than the minimum for Custom Price products. Please review your prices.', 'custom-price-for-woocommerce');
                 \WC_Admin_Meta_Boxes::add_error($error_notice);
             }
             // Maximum price.
@@ -60,7 +60,7 @@ class SaveProductMeta implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
             // Show error if minimum price is higher than the maximum price.
             if ($maximum && $minimum && $minimum > $maximum) {
                 // Translators: %d variation ID.
-                $error_notice = \__('The maximum price must be higher than the minimum for Custom Price products. Please review your prices.', 'custom-price-for-woocommerce-free');
+                $error_notice = \__('The maximum price must be higher than the minimum for Custom Price products. Please review your prices.', 'custom-price-for-woocommerce');
                 \WC_Admin_Meta_Boxes::add_error($error_notice);
             }
             // Variable Billing Periods.
@@ -157,12 +157,12 @@ class SaveProductMeta implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hook
             $variation->update_meta_data('_maximum_price', $variation_max_price);
             if ($variation_suggested_price && $variation_min_price && (float) $variation_min_price > (float) $variation_suggested_price) {
                 // Translators: %d variation ID.
-                $error_notice = \sprintf(\__('The suggested price must be higher than the minimum for Custom Price products. Please review your prices for variation #%d.', 'custom-price-for-woocommerce-free'), $variation->get_id());
+                $error_notice = \sprintf(\__('The suggested price must be higher than the minimum for Custom Price products. Please review your prices for variation #%d.', 'custom-price-for-woocommerce'), $variation->get_id());
                 \WC_Admin_Meta_Boxes::add_error($error_notice);
             }
             if ($variation_max_price && (float) $variation_max_price < (float) $variation_min_price) {
                 // Translators: %d variation ID.
-                $error_notice = \sprintf(\__('The maximum price must be higher than the minimum for Custom Price products. Please review your prices for variation #%d.', 'custom-price-for-woocommerce-free'), $variation->get_id());
+                $error_notice = \sprintf(\__('The maximum price must be higher than the minimum for Custom Price products. Please review your prices for variation #%d.', 'custom-price-for-woocommerce'), $variation->get_id());
                 \WC_Admin_Meta_Boxes::add_error($error_notice);
             }
         }

@@ -13,7 +13,7 @@ if (!\class_exists('CPWFreeVendor\\WPDesk_Basic_Requirement_Checker_With_Update_
  */
 class WPDesk_Basic_Requirement_Checker_Factory
 {
-    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce-free';
+    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce';
     /**
      * Creates a simplest possible version of requirement checker.
      *

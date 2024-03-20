@@ -4,7 +4,7 @@ namespace CPWFreeVendor\WPDesk\Dashboard;
 
 final class DashboardWidget
 {
-    const ID = 'custom-price-for-woocommerce-free';
+    const ID = 'custom-price-for-woocommerce';
     const WP_DESK_CARE_ID = 296222;
     const AUTOPAY_ID = 349143;
     const MUTEX_HOOK = 'wpdesk/ltvdashboard/initialized';
@@ -56,7 +56,7 @@ final class DashboardWidget
     private $utm_base = 'utm_source=dashboard-metabox&utm_campaign=dashboard-metabox';
     public function __construct()
     {
-        $this->widget_title = \__('Grow your business with WP Desk', 'custom-price-for-woocommerce-free');
+        $this->widget_title = \__('Grow your business with WP Desk', 'custom-price-for-woocommerce');
         $this->cache_timeout = 24 * 60 * 60;
         $this->cache_retry_timeout = 6 * 60 * 60;
         $this->locale = \get_user_locale();
@@ -210,8 +210,8 @@ final class DashboardWidget
                 echo \wp_kses_post($widget_data['header']);
             }
             echo '<ul class="ltv-rows">';
-            $this->show_plugins($widget_data['for_free_plugins'], \true);
-            $this->show_plugins($widget_data['plugins'], \false);
+            $this->show_plugins($widget_data['for_free_plugins'] ?? [], \true);
+            $this->show_plugins($widget_data['plugins'] ?? [], \false);
             echo '</ul>';
             echo '<div class="ltv-footer">';
             if ($this->show_widget_footer && $widget_data['footer']) {
@@ -272,16 +272,19 @@ final class DashboardWidget
         $server = $this->get_server();
         $utm_base = $this->utm_base;
         foreach ($plugins as $plugin) {
-            $slug = $for_free ? !empty($plugin['free_plugin_slug']) ? $plugin['free_plugin_slug'] : $plugin['slug'] : $plugin['slug'];
+            $slug = $plugin['slug'];
+            if ($for_free && isset($plugin['free_plugin_slug'])) {
+                $slug = $plugin['free_plugin_slug'];
+            }
             $plugin_url = \sprintf('%1$s?%2$s&utm_medium=more-info-button&utm_term=%3$s', $plugin['url'], $utm_base, $slug);
             $add_to_cart_url = \sprintf('https://%1$s/?add-to-cart=%2$s&%3$s&utm_medium=buy-now-button&utm_term=%4$s', $server, $plugin['add_to_cart_id'], $utm_base, $slug);
-            $add_to_cart_button_label = \esc_html__('Buy now', 'custom-price-for-woocommerce-free');
+            $add_to_cart_button_label = \esc_html__('Buy now', 'custom-price-for-woocommerce');
             if ($plugin['add_to_cart_id'] === self::WP_DESK_CARE_ID) {
-                $add_to_cart_button_label = \esc_html__('Learn more', 'custom-price-for-woocommerce-free');
+                $add_to_cart_button_label = \esc_html__('Learn more', 'custom-price-for-woocommerce');
                 $add_to_cart_url = $plugin_url;
             } else {
                 if ($plugin['add_to_cart_id'] === self::AUTOPAY_ID) {
-                    $add_to_cart_button_label = \esc_html__('Download', 'custom-price-for-woocommerce-free');
+                    $add_to_cart_button_label = \esc_html__('Download', 'custom-price-for-woocommerce');
                     $add_to_cart_url = \esc_url("https://wpde.sk/autopay-wpdeskpl");
                 }
             }
@@ -293,7 +296,7 @@ final class DashboardWidget
             echo '<div class="ltv-row-description">' . \wp_kses_post($plugin['description']) . '</div>';
             echo '<div class="ltv-buttons">';
             if ($for_free) {
-                echo '<a class="button button-primary" href="' . \esc_url($plugin_url) . '" target="_blank">' . \esc_html__('More info', 'custom-price-for-woocommerce-free') . '</a>';
+                echo '<a class="button button-primary" href="' . \esc_url($plugin_url) . '" target="_blank">' . \esc_html__('More info', 'custom-price-for-woocommerce') . '</a>';
                 echo '<a class="button button-secondary" href="' . \esc_url($add_to_cart_url) . '" target="_blank">' . $add_to_cart_button_label . '</a>';
             } else {
                 echo '<a class="button button-primary button-large" href="' . \esc_url($add_to_cart_url) . '" target="_blank">' . $add_to_cart_button_label . '</a>';

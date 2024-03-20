@@ -3,7 +3,7 @@
  * Plugin Name: Custom Price for WooCommerce
  * Plugin URI: https://wpde.sk/custom-price-pl
  * Description: Allow customers to name product prices in WooCommerce. Receive donations and sell WooCommerce products at custom prices.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: WP Desk
  * Author URI: https://www.wpdesk.net/
  * Text Domain: custom-price-for-woocommerce
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* THESE TWO VARIABLES CAN BE CHANGED AUTOMATICALLY */
-$plugin_version = '1.1.0';
+$plugin_version = '1.1.1';
 $plugin_release_timestamp = '2022-12-15 10:29';
 
 $plugin_name        = 'Custom Price for WooCommerce';
@@ -47,7 +47,7 @@ $plugin_dir         = __DIR__;
 
 /** Dummy plugin name and description - for translations only. */
 $dummy_name       = __( 'Custom Price for WooCommerce', 'custom-price-for-woocommerce' );
-$dummy_desc       = __( 'Allow customers to name product prices in WooCommerce. Receive donations and sell WooCommerce products at custom prices.' );
+$dummy_desc       = __( 'Allow customers to name product prices in WooCommerce. Receive donations and sell WooCommerce products at custom prices.', 'custom-price-for-woocommerce' );
 $dummy_plugin_uri = __( 'https://wpde.sk/custom-price-pl', 'custom-price-for-woocommerce' );
 $dummy_author_uri = __( 'https://wpdesk.net/', 'custom-price-for-woocommerce' );
 $dummy_settings   = __( 'Settings', 'custom-price-for-woocommerce' );

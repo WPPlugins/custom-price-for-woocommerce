@@ -36,7 +36,7 @@ if (!\class_exists('CPWFreeVendor\\WPDesk_Tracker_Sender_Logged')) {
         public function send_payload(array $payload)
         {
             if (\class_exists('CPWFreeVendor\\WPDesk_Logger_Factory')) {
-                \CPWFreeVendor\WPDesk_Logger_Factory::log_message("Sender payload: " . \json_encode($payload), self::LOGGER_SOURCE, \CPWFreeVendor\WPDesk_Logger::DEBUG);
+                \CPWFreeVendor\WPDesk_Logger_Factory::log_message('Sender payload: ' . \json_encode($payload), self::LOGGER_SOURCE, \CPWFreeVendor\WPDesk_Logger::DEBUG);
                 try {
                     $response = $this->sender->send_payload($payload);
                     \CPWFreeVendor\WPDesk_Logger_Factory::log_message('Sender response: ' . \json_encode($response), self::LOGGER_SOURCE, \CPWFreeVendor\WPDesk_Logger::DEBUG);

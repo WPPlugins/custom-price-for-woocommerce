@@ -73,7 +73,7 @@ class Cart implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
      */
     public function edit_in_cart_redirect_message($message) : string
     {
-        return \__('Cart updated.', 'custom-price-for-woocommerce-free');
+        return \__('Cart updated.', 'custom-price-for-woocommerce');
     }
     /**
      * Add cart session data.

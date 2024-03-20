@@ -70,7 +70,7 @@ class Admin implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
         $suffix = \defined('SCRIPT_DEBUG') && \SCRIPT_DEBUG ? '' : '';
         //'.min';
         \wp_enqueue_script('woocommerce_cpw_metabox', $this->plugin_url . '/assets/js/admin/metabox' . $suffix . '.js', ['jquery'], \time(), \true);
-        $strings = ['enter_value' => \__('Enter a value', 'custom-price-for-woocommerce-free'), 'price_adjust' => \__('Enter a value (fixed or %)', 'custom-price-for-woocommerce-free'), 'simple_types' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_simple_supported_types(), 'variable_types' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_variable_supported_types()];
+        $strings = ['enter_value' => \__('Enter a value', 'custom-price-for-woocommerce'), 'price_adjust' => \__('Enter a value (fixed or %)', 'custom-price-for-woocommerce'), 'simple_types' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_simple_supported_types(), 'variable_types' => \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_variable_supported_types()];
         \wp_localize_script('woocommerce_cpw_metabox', 'woocommerce_cpw_metabox', $strings);
     }
     /**
@@ -112,7 +112,7 @@ class Admin implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
             $endpos = \strpos($output, '</select>', $startpos);
             if (\false !== $endpos) {
                 $current = isset($wp_query->query['product_type']) ? $wp_query->query['product_type'] : \false;
-                $cpw_option = \sprintf('<option value="name-your-price" %s > &#42; %s</option>', \selected('name-your-price', $current, \false), \__('Custom Price', 'custom-price-for-woocommerce-free'));
+                $cpw_option = \sprintf('<option value="name-your-price" %s > &#42; %s</option>', \selected('name-your-price', $current, \false), \__('Custom Price', 'custom-price-for-woocommerce'));
                 $output = \substr_replace($output, $cpw_option, $endpos, 0);
             }
         }

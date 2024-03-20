@@ -55,7 +55,7 @@
 		]
 	},
 	"extra": {
-		"text-domain": "custom-price-for-woocommerce-free",
+		"text-domain": "custom-price-for-woocommerce",
 		"translations-folder": "lang",
 		"translation-file-headers": {
 			"Project-Id-Version": "Custom Price for WooCommerce",

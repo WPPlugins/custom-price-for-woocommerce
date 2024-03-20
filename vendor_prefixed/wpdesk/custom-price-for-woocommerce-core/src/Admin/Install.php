@@ -17,16 +17,16 @@ class Install
         $button_text = \get_option($option_prefix . 'button_text');
         $button_text_single = \get_option($option_prefix . 'button_text_single');
         if (!$label_text) {
-            \update_option($option_prefix . 'label_text', \_x('Price', 'Settings string', 'custom-price-for-woocommerce-free'));
+            \update_option($option_prefix . 'label_text', \_x('Price', 'Settings string', 'custom-price-for-woocommerce'));
         }
         if (!$suggested_text) {
-            \update_option($option_prefix . 'suggested_text', \_x('Suggested price: %price%', 'Settings string', 'custom-price-for-woocommerce-free'));
+            \update_option($option_prefix . 'suggested_text', \_x('Suggested price: %price%', 'Settings string', 'custom-price-for-woocommerce'));
         }
         if (!$min_text) {
-            \update_option($option_prefix . 'minimum_text', \_x('Minimum price: %price%', 'Settings string', 'custom-price-for-woocommerce-free'));
+            \update_option($option_prefix . 'minimum_text', \_x('Minimum price: %price%', 'Settings string', 'custom-price-for-woocommerce'));
         }
         if (!$max_text) {
-            \update_option($option_prefix . 'maximum_text', \_x('Maximum price: %price%', 'Settings string', 'custom-price-for-woocommerce-free'));
+            \update_option($option_prefix . 'maximum_text', \_x('Maximum price: %price%', 'Settings string', 'custom-price-for-woocommerce'));
         }
         if (!$button_text) {
             \update_option($option_prefix . 'button_text', \__('Add to cart', 'woocommerce'));

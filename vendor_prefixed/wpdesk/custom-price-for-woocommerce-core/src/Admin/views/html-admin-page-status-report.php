@@ -16,23 +16,23 @@ if (!\defined('ABSPATH')) {
 	<thead>
 		<tr>
 			<th colspan="3" data-export-label="Custom Price"><h2><?php 
-\esc_html_e('Custom Price', 'custom-price-for-woocommerce-free');
+\esc_html_e('Custom Price', 'custom-price-for-woocommerce');
 ?></h2></th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
 			<td data-export-label="Version" colspan="2"><?php 
-\esc_html_e('Version', 'custom-price-for-woocommerce-free');
+\esc_html_e('Version', 'custom-price-for-woocommerce');
 ?>:</td>
 			<td id="name-your-price-version" colspan="3">1.0.0</td>
 		</tr>
 		<tr>
 			<td data-export-label="Template overrides"><?php 
-\esc_html_e('Template overrides', 'custom-price-for-woocommerce-free');
+\esc_html_e('Template overrides', 'custom-price-for-woocommerce');
 ?>:</td>
 			<td class="help"><?php 
-echo \wc_help_tip(\esc_html__('Shows any files overriding the default Custom Price templates.', 'custom-price-for-woocommerce-free'));
+echo \wc_help_tip(\esc_html__('Shows any files overriding the default Custom Price templates.', 'custom-price-for-woocommerce'));
 ?></td>
 			<td>
 			<?php 
@@ -44,7 +44,7 @@ if (!empty($debug_data['overrides'])) {
             $current_version = $override['version'] ? $override['version'] : '-';
             \printf(
                 /* Translators: %1$s: Template name, %2$s: Template version, %3$s: Core version. */
-                \esc_html__('%1$s version %2$s (out of date)', 'custom-price-for-woocommerce-free'),
+                \esc_html__('%1$s version %2$s (out of date)', 'custom-price-for-woocommerce'),
                 '<code>' . \esc_html($override['file']) . '</code>',
                 '<strong style="color:red">' . \esc_html($current_version) . '</strong>',
                 \esc_html($override['core_version'])

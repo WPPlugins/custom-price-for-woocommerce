@@ -188,14 +188,14 @@ abstract class AbstractPlugin extends \CPWFreeVendor\WPDesk\PluginBuilder\Plugin
         if ($this->support_url) {
             $support_link = $this->support_url;
         }
-        $plugin_links = ['<a target="_blank" href="' . $support_link . '">' . \esc_html__('Support', 'custom-price-for-woocommerce-free') . '</a>'];
+        $plugin_links = ['<a target="_blank" href="' . $support_link . '">' . \esc_html__('Support', 'custom-price-for-woocommerce') . '</a>'];
         $links = \array_merge($plugin_links, $links);
         if ($this->docs_url) {
-            $plugin_links = ['<a target="_blank" href="' . $this->docs_url . '">' . \esc_html__('Docs', 'custom-price-for-woocommerce-free') . '</a>'];
+            $plugin_links = ['<a target="_blank" href="' . $this->docs_url . '">' . \esc_html__('Docs', 'custom-price-for-woocommerce') . '</a>'];
             $links = \array_merge($plugin_links, $links);
         }
         if ($this->settings_url) {
-            $plugin_links = ['<a href="' . $this->settings_url . '">' . \esc_html__('Settings', 'custom-price-for-woocommerce-free') . '</a>'];
+            $plugin_links = ['<a href="' . $this->settings_url . '">' . \esc_html__('Settings', 'custom-price-for-woocommerce') . '</a>'];
             $links = \array_merge($plugin_links, $links);
         }
         return $links;

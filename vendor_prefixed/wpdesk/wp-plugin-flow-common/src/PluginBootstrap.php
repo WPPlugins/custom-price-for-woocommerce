@@ -11,7 +11,7 @@ use CPWFreeVendor\WPDesk\Plugin\Flow\Initialization\InitializationFactory;
  */
 final class PluginBootstrap
 {
-    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce-free';
+    const LIBRARY_TEXT_DOMAIN = 'custom-price-for-woocommerce';
     const PRIORITY_BEFORE_FLOW_2_5 = -50;
     /** @var string */
     private $plugin_version;
