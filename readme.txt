@@ -5,12 +5,12 @@ Donate link: https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/
 Tags: custom price, name your price woocommerce, name your price, price on request, call for price
 Requires at least: 5.0
 Tested up to: 6.5
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Custom Price for WooCommerce - the plugin to add the custom price field for products. Let your customers decide how much they want to pay for products.
+Name your price WooCommerce plugin. Add the custom price field for products. Let your customers decide how much they want to pay for products. 
 
 == Description ==
 
@@ -175,6 +175,9 @@ Read some articles and see how to use the plugin in your WooCommerce.
 9. Suggest Your Price - Free Plugin
 
 == Changelog ==
+
+= 1.1.6 - 2024-07-09 =
+* Updated readme
 
 = 1.1.5 - 2024-06-26 =
 * Added support for WooCommerce 9.1
