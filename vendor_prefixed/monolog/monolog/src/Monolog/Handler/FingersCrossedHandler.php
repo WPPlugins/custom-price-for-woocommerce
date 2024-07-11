@@ -188,7 +188,7 @@ class FingersCrossedHandler extends \CPWFreeVendor\Monolog\Handler\Handler imple
      *
      * @phpstan-param Record $record
      */
-    public function getHandler(array $record = null)
+    public function getHandler(?array $record = null)
     {
         if (!$this->handler instanceof \CPWFreeVendor\Monolog\Handler\HandlerInterface) {
             $this->handler = ($this->handler)($record, $this);

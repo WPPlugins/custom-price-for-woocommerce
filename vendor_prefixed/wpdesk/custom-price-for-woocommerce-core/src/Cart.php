@@ -46,10 +46,23 @@ class Cart implements \CPWFreeVendor\WPDesk\PluginBuilder\Plugin\Hookable
      */
     public function is_purchasable(bool $is_purchasable, \WC_Product $product) : bool
     {
-        if ($product->is_type(\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_simple_supported_types()) && \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::is_cpw($product) || $product->is_type(\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::get_variable_supported_types()) && \CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::has_cpw($product)) {
-            $is_purchasable = \true;
+        if (!\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::is_cpw($product) && !\CPWFreeVendor\WPDesk\Library\CustomPrice\Helper::has_cpw($product)) {
+            return $is_purchasable;
         }
-        return $is_purchasable;
+        /*
+         * All CPW products should be purchasable.
+         *
+         * HACK: The exception is all-products woocommerce block, wchich does not respect
+         * add_to_cart.url property and tries to add the product to the cart (ajax) anyway,
+         * instead of redirecting it to the product page. To prevent that we can make it
+         * unpurchasable for that specific case
+         */
+        global $wp;
+        if (isset($wp->query_vars['rest_route']) && \false !== \strpos($wp->query_vars['rest_route'], '/products')) {
+            // '/wc/store/v1/products'
+            return \false;
+        }
+        return \true;
     }
     /**
      * Redirect to the cart when editing a price "in-cart".

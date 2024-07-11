@@ -80,7 +80,7 @@ class SamplingHandler extends \CPWFreeVendor\Monolog\Handler\AbstractHandler imp
      *
      * @return HandlerInterface
      */
-    public function getHandler(array $record = null)
+    public function getHandler(?array $record = null)
     {
         if (!$this->handler instanceof \CPWFreeVendor\Monolog\Handler\HandlerInterface) {
             $this->handler = ($this->handler)($record, $this);

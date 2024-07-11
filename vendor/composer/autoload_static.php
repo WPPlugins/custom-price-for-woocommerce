@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4
+class ComposerStaticInit20cc9a518250e40032bc9e4a4bd55304
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
@@ -271,6 +271,7 @@ class ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4
         'CPWFreeVendor\\WPDesk\\View\\Resolver\\NullResolver' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-view/src/Resolver/NullResolver.php',
         'CPWFreeVendor\\WPDesk\\View\\Resolver\\Resolver' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-view/src/Resolver/Resolver.php',
         'CPWFreeVendor\\WPDesk\\View\\Resolver\\WPThemeResolver' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-view/src/Resolver/WPThemeResolver.php',
+        'CPWFreeVendor\\WPDesk\\View\\Resolver\\WooTemplateResolver' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-view/src/Resolver/WooTemplateResolver.php',
         'CPWFreeVendor\\WPDesk_Basic_Requirement_Checker' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php',
         'CPWFreeVendor\\WPDesk_Basic_Requirement_Checker_Factory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker_Factory.php',
         'CPWFreeVendor\\WPDesk_Basic_Requirement_Checker_With_Update_Disable' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker_With_Update_Disable.php',
@@ -339,9 +340,9 @@ class ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit4627e65258b00de89ec76cc07d1fdca4::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit20cc9a518250e40032bc9e4a4bd55304::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit20cc9a518250e40032bc9e4a4bd55304::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit20cc9a518250e40032bc9e4a4bd55304::$classMap;
 
         }, null, ClassLoader::class);
     }

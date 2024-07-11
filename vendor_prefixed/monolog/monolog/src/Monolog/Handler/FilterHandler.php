@@ -144,7 +144,7 @@ class FilterHandler extends \CPWFreeVendor\Monolog\Handler\Handler implements \C
      *
      * @phpstan-param Record $record
      */
-    public function getHandler(array $record = null)
+    public function getHandler(?array $record = null)
     {
         if (!$this->handler instanceof \CPWFreeVendor\Monolog\Handler\HandlerInterface) {
             $this->handler = ($this->handler)($record, $this);

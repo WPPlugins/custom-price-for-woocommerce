@@ -238,7 +238,7 @@ class Helper
     /**
      * @param mixed obj|int $product
      *
-     * @return  string
+     * @return  boolean
      * @since 1.0.0
      */
     public static function has_cpw($product)

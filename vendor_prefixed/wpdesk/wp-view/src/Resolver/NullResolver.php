@@ -13,6 +13,6 @@ class NullResolver implements \CPWFreeVendor\WPDesk\View\Resolver\Resolver
 {
     public function resolve($name, \CPWFreeVendor\WPDesk\View\Renderer\Renderer $renderer = null)
     {
-        throw new \CPWFreeVendor\WPDesk\View\Resolver\Exception\CanNotResolve("Null Cannot resolve");
+        throw new \CPWFreeVendor\WPDesk\View\Resolver\Exception\CanNotResolve('Null Cannot resolve');
     }
 }
