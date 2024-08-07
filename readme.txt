@@ -5,7 +5,7 @@ Donate link: https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/
 Tags: custom price, name your price woocommerce, name your price, price on request, call for price
 Requires at least: 5.0
 Tested up to: 6.6
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -175,6 +175,9 @@ Read some articles and see how to use the plugin in your WooCommerce.
 9. Suggest Your Price - Free Plugin
 
 == Changelog ==
+
+= 1.1.9 - 2024-08-07 =
+* Added support for WooCommerce 9.2
 
 = 1.1.8 - 2024-07-21 =
 * Added support for WordPress 6.6
