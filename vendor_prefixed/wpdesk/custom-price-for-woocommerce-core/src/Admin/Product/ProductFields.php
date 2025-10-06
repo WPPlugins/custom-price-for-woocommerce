@@ -31,7 +31,7 @@ class ProductFields implements Hookable
         ?>
 		<label>
 			<input type="checkbox" class="checkbox variation_is_cpw"
-				   name="variation_is_cpw[<?php 
+					name="variation_is_cpw[<?php 
         echo esc_attr($loop);
         ?>]" <?php 
         checked($variation_is_cpw, 'yes');
