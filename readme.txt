@@ -5,7 +5,7 @@ Donate link: https://www.wpdesk.net/products/custom-price-for-woocommerce-pro/
 Tags: custom price, name your price woocommerce, name your price, price on request, call for price
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 1.1.18
+Stable tag: 1.1.19
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -146,6 +146,10 @@ In the PRO version, you get the priority e-mail support as well as all PRO featu
 
 Yes. You can test the plugin in your [free demo](https://demo.wpdesk.org/).
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Custom Price for WooCommerce plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/b13739ec-f859-431d-9d2a-33624f5985f3). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
 = How does the pay bill form can work? =
 
 Create a product called 'Pay Bill'. You may add new fields such as invoice number using [Flexible Product Fields &rarr;](https://wordpress.org/plugins/flexible-product-fields/).
@@ -179,6 +183,10 @@ Read some articles and see how to use the plugin in your WooCommerce.
 9. Suggest Your Price - Free Plugin
 
 == Changelog ==
+
+= 1.1.19 - 2025-10-13 =
+* Added support for WooCommerce 10.3
+* Added Patchstack Vulnerability Disclosure Program
 
 = 1.1.18 - 2025-10-02 =
 * Improved compatibility with Flexible Subscriptions.
