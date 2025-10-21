@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpdesk/custom-price-for-woocommerce',
-        'pretty_version' => '1.1.19',
-        'version' => '1.1.19.0',
-        'reference' => '4c00bee18723fe6834bbb644eb8b3571dde400bf',
+        'pretty_version' => '1.1.20',
+        'version' => '1.1.20.0',
+        'reference' => '46af77f2ab774359ae78f5b42e7370dcbc85f0ea',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'wpdesk/custom-price-for-woocommerce' => array(
-            'pretty_version' => '1.1.19',
-            'version' => '1.1.19.0',
-            'reference' => '4c00bee18723fe6834bbb644eb8b3571dde400bf',
+            'pretty_version' => '1.1.20',
+            'version' => '1.1.20.0',
+            'reference' => '46af77f2ab774359ae78f5b42e7370dcbc85f0ea',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
