@@ -7,11 +7,11 @@ namespace Composer\Autoload;
 class ComposerStaticInit110e6981f4629c4147315dff8325935d
 {
     public static $prefixLengthsPsr4 = array (
-        'W' => 
+        'W' =>
         array (
             'WPDesk\\WPDeskCPWFree\\' => 21,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psr\\Log\\' => 8,
             'Psr\\Container\\' => 14,
@@ -19,15 +19,15 @@ class ComposerStaticInit110e6981f4629c4147315dff8325935d
     );
 
     public static $prefixDirsPsr4 = array (
-        'WPDesk\\WPDeskCPWFree\\' => 
+        'WPDesk\\WPDeskCPWFree\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
